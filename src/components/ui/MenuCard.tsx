@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback, memo } from "react";
 import { cn, formatPrice } from "@/lib/utils";
 import type { Dish } from "@/lib/supabase-types";
-import { ShoppingCart, AlertCircle, Heart } from "lucide-react";
+import { AlertCircle, Heart } from "lucide-react";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { arSingleton, ARState } from "@/lib/ar-singleton";
 import { useCardVirtualization } from "@/hooks/useCardVirtualization";
@@ -13,7 +13,6 @@ type MenuCardProps = {
   dish?: Dish;
   loading?: boolean;
   error?: string;
-  onOrder?: (dish: Dish) => void;
   onRetry?: () => void;
   className?: string;
   isFavorite?: boolean;
@@ -24,7 +23,6 @@ function MenuCard({
   dish,
   loading,
   error,
-  onOrder,
   onRetry,
   className,
   isFavorite = false,
@@ -34,8 +32,6 @@ function MenuCard({
   const [imageError, setImageError] = useState(false);
   const [arState, setArState] = useState<ARState>("idle");
   const [arSupported, setArSupported] = useState(false);
-  
-  const [isAdded, setIsAdded] = useState(false);
   
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
@@ -66,21 +62,7 @@ function MenuCard({
     }
   }, [arState]);
 
-  const handleOrderClick = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-      if (!dish || !onOrder) return;
-      onOrder(dish);
-      setIsAdded(true);
-    },
-    [dish, onOrder]
-  );
 
-  useEffect(() => {
-    if (!isAdded) return;
-    const timer = setTimeout(() => setIsAdded(false), 1500);
-    return () => clearTimeout(timer);
-  }, [isAdded]);
 
   const { ref: cardRef, isNearViewport } = useCardVirtualization({
     onGcTrigger: handleGcTrigger,
@@ -304,36 +286,9 @@ function MenuCard({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex gap-2">
-          {/* Add to Order Button */}
-          <button
-            onClick={handleOrderClick}
-            disabled={!dish.is_available || isAdded}
-            className={cn(
-              "flex-1 min-h-[44px] rounded-xl text-xs font-heading tracking-wider uppercase border transition-all duration-300",
-              "flex items-center justify-center gap-2 select-none",
-              isAdded
-                ? "bg-emerald-600 text-white border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.3)] animate-pulse"
-                : "bg-gold text-background border-gold font-bold hover:bg-gold/90 hover:shadow-lg hover:shadow-gold/15 active:scale-[0.97] disabled:opacity-30 disabled:pointer-events-none"
-            )}
-          >
-            {isAdded ? (
-              <>
-                <svg className="w-4 h-4 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                Added!
-              </>
-            ) : (
-              <>
-                <ShoppingCart className="w-4 h-4 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5" />
-                Add to Order
-              </>
-            )}
-          </button>
-
-          {/* View in AR Button (only show if model_url is present and device supports AR) */}
-          {hasModel && arSupported && (
+        {hasModel && arSupported && (
+          <div className="flex">
+            {/* View in AR Button (only show if model_url is present and device supports AR) */}
             <button
               onClick={async (e) => {
                 e.stopPropagation();
@@ -344,7 +299,7 @@ function MenuCard({
                 }
               }}
               className={cn(
-                "min-h-[44px] px-3 sm:px-4 rounded-xl bg-teal/20 text-teal-300 text-[10px] sm:text-xs font-heading tracking-wider uppercase border border-teal/20",
+                "flex-1 min-h-[44px] rounded-xl bg-teal/20 text-teal-300 text-xs font-heading tracking-wider uppercase border border-teal/20",
                 "flex items-center justify-center gap-1.5",
                 "transition-all duration-200 active:scale-[0.97]",
                 "hover:bg-teal/30 hover:border-teal/40"
@@ -358,8 +313,8 @@ function MenuCard({
               </svg>
               View in Space
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

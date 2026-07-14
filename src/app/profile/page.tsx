@@ -22,17 +22,15 @@ import {
 import { Button, Input } from "@/components/ui";
 import GlassCard from "@/components/ui/GlassCard";
 import { formatPrice, cn } from "@/lib/utils";
-import { useCart } from "@/lib/cart-context";
 import { authHeaders } from "@/lib/api-fetch";
 import { getSupabaseClient } from "@/lib/supabase";
 import { toast } from "sonner";
 
-type TabType = "orders" | "favorites" | "settings";
+type TabType = "favorites" | "settings";
 
 export default function ProfilePage() {
   const { user, profile, signIn, signUp, signOut, loading } = useAuth();
   const router = useRouter();
-  const { addItem } = useCart();
   
   // Auth Form State
   const [authTab, setAuthTab] = useState<"signin" | "signup">("signin");
@@ -45,7 +43,7 @@ export default function ProfilePage() {
   const [success, setSuccess] = useState(false);
 
   // Dashboard State
-  const [activeTab, setActiveTab] = useState<TabType>("orders");
+  const [activeTab, setActiveTab] = useState<TabType>("favorites");
   const [dishes, setDishes] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -99,21 +97,7 @@ export default function ProfilePage() {
     }
   }, [user, profile, fetchDashboardData]);
 
-  // Handle Reorder Click
-  const handleReorder = useCallback((itemsList: any[]) => {
-    if (!itemsList || itemsList.length === 0) return;
-    try {
-      itemsList.forEach((item) => {
-        for (let i = 0; i < item.quantity; i++) {
-          addItem(item.dish_id);
-        }
-      });
-      toast.success("Added items to your cart!");
-      router.push("/order");
-    } catch (err) {
-      toast.error("Could not process reorder");
-    }
-  }, [addItem, router]);
+
 
   // Handle Profile Update
   const handleUpdateProfile = async (e: React.FormEvent) => {
@@ -257,18 +241,7 @@ export default function ProfilePage() {
                 </div>
                 
                 <div className="border-t border-white/5 pt-4 flex flex-col gap-2">
-                  <button
-                    onClick={() => setActiveTab("orders")}
-                    className={cn(
-                      "w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium transition-all text-left",
-                      activeTab === "orders" 
-                        ? "bg-gold/20 text-gold border border-gold/30" 
-                        : "text-foreground/60 hover:bg-white/5 hover:text-foreground"
-                    )}
-                  >
-                    <ShoppingBag className="w-4 h-4" />
-                    Order History
-                  </button>
+
                   <button
                     onClick={() => setActiveTab("favorites")}
                     className={cn(
@@ -309,110 +282,7 @@ export default function ProfilePage() {
 
             {/* Main content grid */}
             <div className="lg:col-span-3">
-              
-              {/* TAB 1: ORDER HISTORY */}
-              {activeTab === "orders" && (
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between border-b border-white/5 pb-4">
-                    <h1 className="font-heading text-xl md:text-2xl text-foreground">Order History</h1>
-                    <span className="text-xs text-foreground/45 font-mono">{orders.length} orders</span>
-                  </div>
 
-                  {loadingData ? (
-                    <div className="py-20 text-center text-foreground/40">Loading order log...</div>
-                  ) : orders.length === 0 ? (
-                    <GlassCard className="text-center py-16 space-y-4">
-                      <ShoppingBag className="w-12 h-12 text-foreground/20 mx-auto" />
-                      <h3 className="font-heading text-sm text-foreground/60">No orders found</h3>
-                      <p className="text-xs text-foreground/40 max-w-sm mx-auto">
-                        You haven't placed any orders yet. Visit our interactive menu to order with 3D views.
-                      </p>
-                      <Button variant="primary" size="sm" onClick={() => router.push("/menu")}>
-                        Go to Menu
-                      </Button>
-                    </GlassCard>
-                  ) : (
-                    <div className="space-y-4">
-                      {orders.map((order) => (
-                        <GlassCard key={order.id} className="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-6 hover:border-gold/30 transition-all">
-                          <div className="space-y-2 flex-1">
-                            <div className="flex items-center gap-3">
-                              <span className="font-heading text-gold">#{order.order_short_id}</span>
-                              {getStatusBadge(order.status)}
-                            </div>
-                            
-                            <p className="text-xs text-foreground/40">
-                              Placed on {new Date(order.created_at).toLocaleDateString([], {
-                                month: "short",
-                                day: "numeric",
-                                year: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              })}
-                            </p>
-
-                            <div className="flex flex-col gap-2 pt-1">
-                              {order.items.map((item: any, idx: number) => {
-                                const customsPrice = (item.customizations || []).reduce((s: number, c: any) => s + c.price, 0);
-                                return (
-                                  <div key={idx} className="text-xs flex flex-col text-foreground/75 bg-white/5 px-3 py-1.5 rounded border border-white/5 max-w-md">
-                                    <div className="flex justify-between">
-                                      <span>{item.name} <span className="text-gold font-semibold">x{item.quantity}</span></span>
-                                      <span className="text-foreground/45">{formatPrice((item.price + customsPrice) * item.quantity)}</span>
-                                    </div>
-                                    {item.customizations && item.customizations.length > 0 && (
-                                      <span className="text-[10px] text-foreground/40 mt-0.5 ml-2 font-mono">
-                                        Add-ons: {item.customizations.map((c: any) => `${c.name}`).join(", ")}
-                                      </span>
-                                    )}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                            {order.special_instructions && (
-                              <div className="text-[10px] text-amber-400 font-mono mt-1.5 bg-amber-500/5 border border-amber-500/10 px-2.5 py-1 rounded w-fit">
-                                Note: "{order.special_instructions}"
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-4 pt-4 md:pt-0 border-t md:border-0 border-white/5">
-                            <div>
-                              <span className="text-[10px] text-foreground/40 block tracking-wider uppercase text-right">Total Price</span>
-                              <span className="font-heading text-gold text-lg">{formatPrice(order.total)}</span>
-                            </div>
-
-                            <div className="flex gap-2">
-                              {/* Reorder Button */}
-                              <button
-                                onClick={() => handleReorder(order.items)}
-                                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gold text-background font-heading text-[10px] tracking-wider uppercase font-bold hover:bg-gold/90 transition-all cursor-pointer shadow-lg shadow-gold/5"
-                                title="Add all items in this order to cart"
-                              >
-                                <RotateCcw className="w-3.5 h-3.5" />
-                                Reorder
-                              </button>
-                              
-                              {/* Track order if active */}
-                              {["pending", "processing", "ready"].includes(order.status) && (
-                                <button
-                                  onClick={() => {
-                                    localStorage.setItem("oasis_order_uuid", order.id);
-                                    router.push("/order/track");
-                                  }}
-                                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-foreground/80 font-heading text-[10px] tracking-wider uppercase transition-all cursor-pointer"
-                                >
-                                  Track
-                                </button>
-                              )}
-                            </div>
-                          </div>
-                        </GlassCard>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
 
               {/* TAB 2: MY FAVORITES */}
               {activeTab === "favorites" && (
@@ -456,15 +326,6 @@ export default function ProfilePage() {
                             <p className="text-[11px] text-foreground/40 line-clamp-1">{dish.description}</p>
                             
                             <div className="pt-2 flex gap-2">
-                              <button
-                                onClick={() => {
-                                  addItem(dish.id);
-                                  toast.success(`Added ${dish.name} to cart`);
-                                }}
-                                className="px-2 py-1 rounded bg-gold text-background font-heading text-[9px] tracking-wider uppercase font-bold hover:bg-gold/90 transition-all cursor-pointer"
-                              >
-                                Add to Cart
-                              </button>
                               <button
                                 onClick={() => router.push("/menu")}
                                 className="px-2 py-1 rounded bg-white/5 border border-white/5 text-foreground/60 font-heading text-[9px] tracking-wider uppercase hover:bg-white/10 hover:text-foreground transition-all cursor-pointer"

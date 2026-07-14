@@ -7,40 +7,35 @@ import GlassCard from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import MenuCard from "@/components/ui/MenuCard";
 import Link from "next/link";
-import { Smartphone, ChefHat, ScanLine, CreditCard, Sparkles } from "lucide-react";
-import { useCart } from "@/lib/cart-context";
-import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { Smartphone, ChefHat, ScanLine, Sparkles } from "lucide-react";
 import { authHeaders } from "@/lib/api-fetch";
 
 const steps = [
   {
     icon: ScanLine,
     title: "Browse Menu",
-    desc: "Guests scan a QR code to view your full menu with dish photos, descriptions, and prices.",
+    desc: "Guests scan a QR code at their table to open the beautiful digital menu instantly on their phone browser.",
+  },
+  {
+    icon: Sparkles,
+    title: "3D Interactive Orbit",
+    desc: "Tap any dish to load its 3D model. Rotate, zoom, and explore details from every angle.",
   },
   {
     icon: Smartphone,
-    title: "Order from Phone",
-    desc: "Select items and submit directly to the kitchen. No app download needed — it works in the browser.",
+    title: "View in Your Space",
+    desc: "Tap 'View in Space' to project the dish onto the table using AR at exact real-world 1:1 scale.",
   },
   {
     icon: ChefHat,
-    title: "Kitchen Receives Instantly",
-    desc: "Orders appear in real time on the kitchen display. Staff accepts, prepares, and marks ready.",
-  },
-  {
-    icon: CreditCard,
-    title: "Pay at Counter",
-    desc: "Customers pay on your existing POS or Mada terminal. Counter staff marks the order as paid.",
+    title: "Order with Server",
+    desc: "Call your server to place the order once you've previewed your choices in realistic 3D.",
   },
 ];
 
 export default function HomePage() {
   const [dishes, setDishes] = useState<Dish[]>([]);
   const [loading, setLoading] = useState(true);
-  const { addItem } = useCart();
-  const router = useRouter();
 
   // Floating amber embers array for cinematic desert noir atmosphere
   const embers = [
@@ -65,12 +60,6 @@ export default function HomePage() {
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
-
-  const handleOrder = (dish: Dish) => {
-    addItem(dish.id);
-    toast.success("Added to order");
-    router.push("/order");
-  };
 
   return (
     <>
@@ -99,7 +88,7 @@ export default function HomePage() {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-heading tracking-wider uppercase mb-8">
             <Sparkles className="w-3.5 h-3.5" />
-            Restaurant Digital Menu Platform
+            Interactive 3D & AR Menu Platform
           </div>
           <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl text-foreground leading-tight mb-6 text-balance">
             Digital Menu.
@@ -107,8 +96,7 @@ export default function HomePage() {
             <span className="text-gold">Smarter Service.</span>
           </h1>
           <p className="text-lg md:text-xl text-foreground/60 max-w-2xl mx-auto mb-10 text-balance">
-            Let guests browse your menu in AR, order from their phone, and pay at the counter.
-            Your kitchen sees every order in real time. No app, no hardware, no hassle.
+            Give your guests a cinematic dining preview. Let them explore your dishes in 3D, rotate with interactive orbit controls, and project them onto their table using Augmented Reality. No apps required.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="#menu">
@@ -124,8 +112,8 @@ export default function HomePage() {
       <Section background="alt" id="how-it-works">
         <SectionHeader
           tag="How It Works"
-          title="From Menu to Kitchen in Seconds"
-          subtitle="No app downloads. No new hardware. Your restaurant runs smoother from the moment a guest walks in."
+          title="From Screen to Space in Seconds"
+          subtitle="No app downloads. No new hardware. Your restaurant menu runs smoothly in the browser of any mobile device."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, i) => (
@@ -148,7 +136,7 @@ export default function HomePage() {
         <SectionHeader
           tag="Our Menu"
           title="Explore Our Dishes"
-          subtitle="Tap any dish to add it to your order. View in AR for a full 3D preview."
+          subtitle="Interact with dishes in 3D orbit and tap 'View in Space' to project them in Augmented Reality."
         />
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -167,14 +155,14 @@ export default function HomePage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {dishes.map((dish) => (
-              <MenuCard key={dish.id} dish={dish} onOrder={handleOrder} />
+              <MenuCard key={dish.id} dish={dish} />
             ))}
           </div>
         )}
         <div className="text-center mt-12">
           <Link href="/menu">
             <Button variant="primary" size="lg">
-              Full Menu & Ordering
+              View Full Menu
             </Button>
           </Link>
         </div>

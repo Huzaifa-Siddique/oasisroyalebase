@@ -2,15 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Home, ClipboardList, ShoppingCart, Utensils, User, LayoutDashboard, Briefcase } from "lucide-react";
+import { Home, ClipboardList, User, LayoutDashboard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
-import CartBadge from "@/components/ui/CartBadge";
 
 const baseItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/menu", label: "Menu", icon: ClipboardList },
-  { href: "/order", label: "Order", icon: ShoppingCart },
   { href: "/profile", label: "Profile", icon: User },
 ];
 
@@ -19,11 +17,12 @@ export default function BottomNavBar() {
   const { role } = useAuth();
 
   const navItems =
-    role === "admin"
+    role === "admin" || role === "staff"
       ? [
-          ...baseItems.slice(0, 3),
-          { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-          baseItems[3],
+          baseItems[0],
+          baseItems[1],
+          { href: "/admin", label: "Admin", icon: LayoutDashboard },
+          baseItems[2],
         ]
       : baseItems;
 
@@ -46,7 +45,6 @@ export default function BottomNavBar() {
             >
               <div className="relative flex items-center justify-center">
                 <item.icon className={cn("w-4.5 h-4.5 xs:w-5 xs:h-5 transition-transform", active && "stroke-[2.5px]")} />
-                {item.href === "/order" && <CartBadge />}
               </div>
               <span className="text-[8px] xs:text-[9px] sm:text-[10px] font-heading tracking-wider uppercase scale-[0.9] sm:scale-100 sm:tracking-widest">
                 {item.label}
