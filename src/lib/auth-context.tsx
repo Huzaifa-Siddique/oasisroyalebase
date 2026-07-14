@@ -79,7 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(session?.user ?? null);
       if (session?.user) {
         let p = await fetchProfile(session.user.id);
-        if (session.user.email === "siddiquehuzaifa248@gmail.com") {
+        if (session.user.email === "siddiquehuzaifa248@gmail.com" || session.user.email === "owner@restaurant.com") {
           if (!p) {
             p = {
               id: session.user.id,

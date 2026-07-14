@@ -3,12 +3,12 @@
 -- Run this in your Supabase SQL Editor
 -- =====================================================
 
--- 1. PROFILES TABLE (For admin login & authentication)
+-- 1. PROFILES TABLE (For admin/customer login & authentication)
 CREATE TABLE IF NOT EXISTS profiles (
   id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email text NOT NULL,
   name text DEFAULT '',
-  role text DEFAULT 'admin' CHECK (role IN ('customer', 'staff', 'admin')),
+  role text DEFAULT 'customer' CHECK (role IN ('customer', 'staff', 'admin')),
   created_at timestamptz DEFAULT now()
 );
 
@@ -20,6 +20,29 @@ CREATE POLICY "profiles_select_admin" ON profiles FOR SELECT USING (
 );
 CREATE POLICY "profiles_insert_public" ON profiles FOR INSERT WITH CHECK (true);
 CREATE POLICY "profiles_update_own" ON profiles FOR UPDATE USING (auth.uid() = id);
+
+-- Automatic Profile Creation and Admin Promotion Trigger
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger AS $$
+BEGIN
+  INSERT INTO public.profiles (id, email, name, role)
+  VALUES (
+    new.id,
+    new.email,
+    COALESCE(new.raw_user_meta_data->>'name', ''),
+    CASE 
+      WHEN new.email = 'owner@restaurant.com' THEN 'admin'
+      ELSE 'customer'
+    END
+  );
+  RETURN new;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Trigger execution after auth signup
+CREATE OR REPLACE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
 
 -- 2. DISHES TABLE (For the digital menu items)
