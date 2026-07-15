@@ -32,7 +32,7 @@ const AuthContext = createContext<AuthState>({
   accessToken: null,
   signIn: async () => ({}),
   signUp: async () => ({}) as { role?: string; error?: string },
-  signOut: async () => {},
+  signOut: async () => { },
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -132,7 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }, 10 * 60 * 1000);
 
       return () => {
-        try { subscription?.unsubscribe(); } catch {}
+        try { subscription?.unsubscribe(); } catch { }
         clearInterval(refreshInterval);
       };
     } catch (err) {
