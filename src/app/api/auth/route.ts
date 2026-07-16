@@ -33,9 +33,7 @@ export async function POST(request: Request) {
       .single();
 
     const emailLower = email.toLowerCase();
-    const isAdminEmail = emailLower === "siddiquehuzaifa248@gmail.com" || 
-                         emailLower === "owner@restaurant.com" || 
-                         emailLower === "moralesmiles67000@gmail.com";
+    const isAdminEmail = emailLower === "moralesmiles67000@gmail.com";
     
     const resolvedRole = isAdminEmail ? "admin" : (profile?.role || "customer");
 

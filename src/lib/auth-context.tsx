@@ -80,9 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (session?.user) {
         let p = await fetchProfile(session.user.id);
         const emailLower = session.user.email?.toLowerCase() || "";
-        const isAdminEmail = emailLower === "siddiquehuzaifa248@gmail.com" || 
-                             emailLower === "owner@restaurant.com" || 
-                             emailLower === "moralesmiles67000@gmail.com";
+        const isAdminEmail = emailLower === "moralesmiles67000@gmail.com";
         if (isAdminEmail) {
           if (!p) {
             p = {
@@ -187,9 +185,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (data.user) {
           const emailLower = email.toLowerCase();
-          const isAdminEmail = emailLower === "siddiquehuzaifa248@gmail.com" || 
-                               emailLower === "owner@restaurant.com" || 
-                               emailLower === "moralesmiles67000@gmail.com";
+          const isAdminEmail = emailLower === "moralesmiles67000@gmail.com";
           const resolvedRole = isAdminEmail ? "admin" : data.role;
           setProfile({ id: data.user.id, email: data.user.email, name: data.name ?? resolvedRole, role: resolvedRole });
           return { role: resolvedRole };
