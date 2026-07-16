@@ -79,7 +79,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(session?.user ?? null);
       if (session?.user) {
         let p = await fetchProfile(session.user.id);
-        if (session.user.email === "siddiquehuzaifa248@gmail.com" || session.user.email === "owner@restaurant.com") {
+        const isAdminEmail = session.user.email === "siddiquehuzaifa248@gmail.com" || 
+                             session.user.email === "owner@restaurant.com" || 
+                             session.user.email === "moralesmiles67000@gmail.com";
+        if (isAdminEmail) {
           if (!p) {
             p = {
               id: session.user.id,
@@ -182,7 +185,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         if (data.user) {
-          const resolvedRole = email === "siddiquehuzaifa248@gmail.com" ? "admin" : data.role;
+          const isAdminEmail = email === "siddiquehuzaifa248@gmail.com" || 
+                               email === "owner@restaurant.com" || 
+                               email === "moralesmiles67000@gmail.com";
+          const resolvedRole = isAdminEmail ? "admin" : data.role;
           setProfile({ id: data.user.id, email: data.user.email, name: data.name ?? resolvedRole, role: resolvedRole });
           return { role: resolvedRole };
         }

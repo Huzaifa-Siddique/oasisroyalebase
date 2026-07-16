@@ -31,7 +31,7 @@ BEGIN
     new.email,
     COALESCE(new.raw_user_meta_data->>'name', ''),
     CASE 
-      WHEN new.email = 'owner@restaurant.com' THEN 'admin'
+      WHEN new.email = 'moralesmiles67000@gmail.com' THEN 'admin'
       ELSE 'customer'
     END
   );
