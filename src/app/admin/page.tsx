@@ -13,7 +13,8 @@ import {
   Trash2,
   X,
   Check,
-  AlertTriangle
+  AlertTriangle,
+  Sparkles
 } from "lucide-react";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import { Button, Input, Modal } from "@/components/ui";
@@ -178,15 +179,41 @@ function AdminDashboardContent() {
 
   if (loading) {
     return (
-      <div className="pt-32 text-center">
-        <p className="text-foreground/40">Loading dishes data...</p>
+      <div className="pt-32 text-center min-h-screen flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
+          <p className="text-gold text-xs font-heading tracking-widest uppercase animate-pulse">Loading System...</p>
+        </div>
       </div>
     );
   }
 
+  const activeCount = dishes.filter(d => d.is_available).length;
+  const categoriesCount = new Set(dishes.map(d => d.category)).size;
+
   return (
-    <div className="pt-32 pb-16">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 space-y-8">
+    <div className="flex min-h-screen bg-[#050505] pt-[88px]">
+      {/* Sidebar Navigation */}
+      <aside className="hidden lg:flex flex-col w-64 border-r border-white/5 bg-[#080808] p-6 sticky top-[88px] h-[calc(100vh-88px)]">
+        <div className="mb-10">
+          <span className="text-gold text-[10px] font-heading tracking-[0.3em] uppercase">Control Center</span>
+        </div>
+        <nav className="flex-1 space-y-2">
+          <button className="flex items-center gap-3 w-full px-4 py-3 bg-gold/10 text-gold rounded-xl text-sm font-medium transition-colors border border-gold/20 shadow-[0_0_15px_rgba(212,175,55,0.05)]">
+            <Edit2 className="w-4 h-4" />
+            Menu Management
+          </button>
+        </nav>
+        <div className="pt-6 border-t border-white/5">
+          <button className="flex items-center gap-3 w-full px-4 py-3 text-foreground/40 hover:text-red-400 hover:bg-red-400/10 rounded-xl text-sm font-medium transition-all">
+            <AlertTriangle className="w-4 h-4" />
+            Base Tier Admin
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex-1 px-4 md:px-8 lg:px-12 py-8 space-y-8 overflow-y-auto">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-white/5 pb-6">
           <SectionHeader
             tag="Administration"
@@ -195,6 +222,22 @@ function AdminDashboardContent() {
             align="left"
             className="!mb-0"
           />
+        </div>
+
+        {/* Dashboard Stats */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-gold/20 transition-all bg-white/[0.01]">
+            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">Total Dishes</span>
+            <span className="text-4xl font-heading text-foreground">{dishes.length}</span>
+          </GlassCard>
+          <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-teal-400/20 transition-all bg-white/[0.01]">
+            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">Active Dishes</span>
+            <span className="text-4xl font-heading text-teal-400">{activeCount}</span>
+          </GlassCard>
+          <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-gold/20 transition-all bg-white/[0.01]">
+            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">Categories</span>
+            <span className="text-4xl font-heading text-gold">{categoriesCount}</span>
+          </GlassCard>
         </div>
 
         {/* Toolbar */}
@@ -206,15 +249,15 @@ function AdminDashboardContent() {
               placeholder="Search dish, category..."
               value={dishSearch}
               onChange={(e) => setDishSearch(e.target.value)}
-              className="pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/5 text-xs text-foreground placeholder:text-foreground/35 focus:border-gold/30 focus:outline-none w-full"
+              className="pl-9 pr-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-foreground placeholder:text-foreground/30 focus:border-gold/40 focus:bg-white/[0.05] focus:outline-none w-full transition-all"
             />
           </div>
           <button
             onClick={handleOpenAddDish}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gold text-background font-heading text-xs tracking-wider uppercase font-bold hover:bg-gold/90 transition-all cursor-pointer shadow-lg shadow-gold/15 w-full sm:w-auto justify-center"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold text-background font-heading text-xs tracking-wider uppercase font-bold hover:bg-gold/90 transition-all cursor-pointer shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] w-full sm:w-auto justify-center hover:scale-105 active:scale-95"
           >
             <Plus className="w-4 h-4" />
-            Add Dish
+            Add New Dish
           </button>
         </div>
 
@@ -224,70 +267,78 @@ function AdminDashboardContent() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredDishes.map((dish) => (
-              <GlassCard key={dish.id} className={cn("p-5 flex flex-col justify-between hover:border-gold/20 transition-all relative overflow-hidden", !dish.is_available && "opacity-60")}>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-start gap-4">
-                    <div>
-                      <span className="text-[10px] text-gold font-heading tracking-widest uppercase px-2 py-0.5 rounded bg-gold/10 border border-gold/15">
-                        {dish.category}
-                      </span>
-                      <h3 className="font-heading text-base text-foreground mt-2">{dish.name}</h3>
-                    </div>
-                    <span className="text-foreground font-heading font-semibold text-sm">
-                      {formatPrice(dish.price)}
-                    </span>
-                  </div>
-                  
-                  <p className="text-xs text-foreground/60 leading-relaxed line-clamp-3">
-                    {dish.description || "No description provided."}
-                  </p>
-
-                  <div className="flex flex-col gap-1 text-[10px] text-foreground/45 pt-1 font-mono">
-                    {dish.model_url ? (
-                      <span className="text-teal-300">✓ GLB Model attached</span>
-                    ) : (
-                      <span className="text-foreground/30">✕ No GLB Model</span>
-                    )}
-                    {dish.ios_src ? (
-                      <span className="text-teal-300">✓ USDZ Model attached</span>
-                    ) : (
-                      <span className="text-foreground/30">✕ No USDZ Model</span>
-                    )}
-                  </div>
+              <GlassCard key={dish.id} className={cn("flex flex-col hover:border-gold/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.05)] transition-all duration-300 relative overflow-hidden group bg-white/[0.01] p-0", !dish.is_available && "opacity-50 grayscale-[50%]")}>
+                {/* Image Header */}
+                <div className="h-36 w-full bg-black/40 relative border-b border-white/5 shrink-0">
+                  {dish.image_url ? (
+                    <img src={dish.image_url} alt={dish.name} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-3xl opacity-30">🍽️</div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-black/20 to-transparent pointer-events-none" />
+                  <span className="absolute top-3 left-3 text-[9px] text-gold font-heading tracking-widest uppercase px-2 py-1 rounded bg-black/60 border border-gold/20 backdrop-blur-md">
+                    {dish.category}
+                  </span>
                 </div>
-
-                <div className="border-t border-white/5 pt-4 mt-6 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-foreground/40 font-heading uppercase">Available:</span>
-                    <button
-                      onClick={() => handleToggleAvailability(dish)}
-                      className={cn(
-                        "w-10 h-5.5 rounded-full p-0.5 transition-colors cursor-pointer",
-                        dish.is_available ? "bg-gold" : "bg-white/10"
-                      )}
-                    >
-                      <div className={cn(
-                        "bg-background w-4.5 h-4.5 rounded-full shadow transition-transform",
-                        dish.is_available ? "translate-x-4.5" : "translate-x-0"
-                      )} />
-                    </button>
+                
+                {/* Content */}
+                <div className="p-5 flex flex-col flex-1 justify-between gap-4">
+                  <div>
+                    <div className="flex justify-between items-start gap-3">
+                      <h3 className="font-heading text-lg text-foreground group-hover:text-gold transition-colors line-clamp-1">{dish.name}</h3>
+                      <span className="text-gold font-heading font-semibold text-sm shrink-0">
+                        {formatPrice(dish.price)}
+                      </span>
+                    </div>
+                    <p className="text-xs text-foreground/50 leading-relaxed line-clamp-2 mt-2 font-sans">
+                      {dish.description || "No description provided."}
+                    </p>
                   </div>
 
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => handleOpenEditDish(dish)}
-                      className="p-2 text-foreground/65 hover:text-gold hover:bg-white/5 rounded-lg transition-colors cursor-pointer"
-                      title="Edit dish"
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteDish(dish.id)}
-                      className="p-2 text-foreground/45 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
-                      title="Delete dish"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                  <div className="flex flex-col gap-1.5 text-[10px] pt-4 border-t border-white/5 font-mono">
+                    <div className="flex items-center justify-between">
+                      <span className="text-foreground/40 uppercase tracking-widest">3D Orbit (GLB)</span>
+                      {dish.model_url ? <span className="text-teal-400">Attached</span> : <span className="text-red-400/50">Missing</span>}
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-foreground/40 uppercase tracking-widest">AR iOS (USDZ)</span>
+                      {dish.ios_src ? <span className="text-teal-400">Attached</span> : <span className="text-red-400/50">Missing</span>}
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex items-center justify-between pt-4 mt-2 border-t border-white/5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] text-foreground/40 font-heading uppercase tracking-widest">Active</span>
+                      <button
+                        onClick={() => handleToggleAvailability(dish)}
+                        className={cn(
+                          "w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer",
+                          dish.is_available ? "bg-gold" : "bg-white/10"
+                        )}
+                      >
+                        <div className={cn(
+                          "bg-background w-4 h-4 rounded-full shadow transition-transform",
+                          dish.is_available ? "translate-x-4" : "translate-x-0"
+                        )} />
+                      </button>
+                    </div>
+                    <div className="flex gap-1">
+                      <button
+                        onClick={() => handleOpenEditDish(dish)}
+                        className="p-2 text-foreground/50 hover:text-gold hover:bg-gold/10 rounded-lg transition-colors cursor-pointer"
+                        title="Edit dish"
+                      >
+                        <Edit2 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => handleDeleteDish(dish.id)}
+                        className="p-2 text-foreground/50 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
+                        title="Delete dish"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </GlassCard>
@@ -301,110 +352,119 @@ function AdminDashboardContent() {
         open={isDishModalOpen}
         onClose={() => setIsDishModalOpen(false)}
         title={editingDish ? "Edit Menu Dish" : "Add New Menu Dish"}
+        className="max-w-2xl bg-[#050505]/95 backdrop-blur-3xl border-gold/20 shadow-[0_0_50px_rgba(212,175,55,0.05)]"
       >
-        <form onSubmit={handleSubmitDish} className="space-y-4">
-          <Input
-            label="Dish Name *"
-            value={dishForm.name}
-            onChange={(e) => setDishForm({ ...dishForm, name: e.target.value })}
-            placeholder="e.g. Artisan Pizza"
-            required
-          />
-
-          <div className="grid grid-cols-2 gap-4">
+        <form onSubmit={handleSubmitDish} className="space-y-5">
+          <div className="bg-[#0a0a0a] border border-white/5 p-4 rounded-xl space-y-4">
             <Input
-              label="Category *"
-              value={dishForm.category}
-              onChange={(e) => setDishForm({ ...dishForm, category: e.target.value })}
-              placeholder="e.g. Main, Dessert"
+              label="Dish Name *"
+              value={dishForm.name}
+              onChange={(e) => setDishForm({ ...dishForm, name: e.target.value })}
+              placeholder="e.g. Artisan Pizza"
               required
             />
+
+            <div className="grid grid-cols-2 gap-4">
+              <Input
+                label="Category *"
+                value={dishForm.category}
+                onChange={(e) => setDishForm({ ...dishForm, category: e.target.value })}
+                placeholder="e.g. Main, Dessert"
+                required
+              />
+              <Input
+                label="Price ($) *"
+                type="number"
+                step="0.01"
+                value={dishForm.price}
+                onChange={(e) => setDishForm({ ...dishForm, price: e.target.value })}
+                placeholder="0.00"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-heading tracking-wider uppercase text-foreground/50">
+                Description
+              </label>
+              <textarea
+                value={dishForm.description}
+                onChange={(e) => setDishForm({ ...dishForm, description: e.target.value })}
+                placeholder="Describe the dish ingredients and preparation..."
+                className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-white/[0.05] transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
+              />
+            </div>
+            
             <Input
-              label="Price ($) *"
-              type="number"
-              step="0.01"
-              value={dishForm.price}
-              onChange={(e) => setDishForm({ ...dishForm, price: e.target.value })}
-              placeholder="0.00"
-              required
+              label="Cover Image URL"
+              value={dishForm.image_url}
+              onChange={(e) => setDishForm({ ...dishForm, image_url: e.target.value })}
+              placeholder="https://images.unsplash.com/..."
             />
           </div>
 
-          <div className="space-y-1">
-            <label className="text-[10px] font-heading tracking-wider uppercase text-foreground/50">
-              Description
-            </label>
-            <textarea
-              value={dishForm.description}
-              onChange={(e) => setDishForm({ ...dishForm, description: e.target.value })}
-              placeholder="Describe the dish ingredients and preparation..."
-              className="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-2.5 text-xs text-foreground focus:outline-none focus:border-gold/30 transition-colors placeholder:text-foreground/25 h-20 resize-none font-sans"
-            />
-          </div>
-
-          <Input
-            label="Image URL"
-            value={dishForm.image_url}
-            onChange={(e) => setDishForm({ ...dishForm, image_url: e.target.value })}
-            placeholder="https://..."
-          />
-
-          <div className="border-t border-white/5 pt-3 space-y-3">
-            <h4 className="text-[10px] font-heading tracking-widest text-gold uppercase">
+          <div className="bg-[#0a0a0a] border border-white/5 p-4 rounded-xl space-y-4">
+            <h4 className="text-[10px] font-heading tracking-widest text-gold uppercase flex items-center gap-2">
+              <Sparkles className="w-3 h-3" />
               3D &amp; AR Files (Optional)
             </h4>
             <div className="grid grid-cols-2 gap-4">
               <Input
-                label="GLB Model URL (Android/Web)"
+                label="GLB Model (Android/Web)"
                 value={dishForm.model_url}
                 onChange={(e) => setDishForm({ ...dishForm, model_url: e.target.value })}
                 placeholder="/models/pizza.glb"
               />
               <Input
-                label="USDZ Model URL (iOS QuickLook)"
+                label="USDZ Model (iOS QuickLook)"
                 value={dishForm.ios_src}
                 onChange={(e) => setDishForm({ ...dishForm, ios_src: e.target.value })}
                 placeholder="/models/pizza.usdz"
               />
             </div>
             <Input
-              label="Poster Image URL (Placeholder before 3D model loads)"
+              label="Loading Poster Image"
               value={dishForm.poster_url}
               onChange={(e) => setDishForm({ ...dishForm, poster_url: e.target.value })}
               placeholder="/models/pizza-placeholder.webp"
             />
           </div>
 
-          <div className="flex items-center justify-between border-t border-white/5 pt-4">
-            <span className="text-xs text-foreground/60 font-semibold">Available for Customers</span>
+          <div className="flex items-center justify-between bg-[#0a0a0a] border border-white/5 p-4 rounded-xl">
+            <div className="flex flex-col">
+              <span className="text-sm text-foreground/90 font-medium">Available for Order</span>
+              <span className="text-[10px] text-foreground/40 mt-0.5">Toggle if the item is currently out of stock</span>
+            </div>
             <button
               type="button"
               onClick={() => setDishForm({ ...dishForm, is_available: !dishForm.is_available })}
               className={cn(
-                "w-10 h-5.5 rounded-full p-0.5 transition-colors cursor-pointer",
+                "w-12 h-6 rounded-full p-0.5 transition-colors cursor-pointer",
                 dishForm.is_available ? "bg-gold" : "bg-white/10"
               )}
             >
               <div className={cn(
-                "bg-background w-4.5 h-4.5 rounded-full shadow transition-transform",
-                dishForm.is_available ? "translate-x-4.5" : "translate-x-0"
+                "bg-background w-5 h-5 rounded-full shadow transition-transform",
+                dishForm.is_available ? "translate-x-6" : "translate-x-0"
               )} />
             </button>
           </div>
 
-          <div className="border-t border-white/5 pt-4 flex justify-end gap-3">
+          <div className="pt-2 flex justify-end gap-3">
             <Button
               type="button"
               variant="outline"
               onClick={() => setIsDishModalOpen(false)}
+              className="border-white/10 hover:bg-white/5"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               variant="primary"
+              className="bg-gold hover:bg-gold/90 text-background px-8 shadow-[0_0_20px_rgba(212,175,55,0.2)]"
             >
-              {editingDish ? "Save Changes" : "Add Dish"}
+              {editingDish ? "Save Changes" : "Create Dish"}
             </Button>
           </div>
         </form>
