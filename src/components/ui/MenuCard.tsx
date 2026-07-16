@@ -130,7 +130,11 @@ function MenuCard({
     );
   }
 
-  const showImage = !!dish.image_url && !imageError;
+  const isShawarma = dish.name.toLowerCase().includes('shawarma');
+  const fallbackShawarmaImage = "https://images.unsplash.com/photo-1528735602780-2ea562828be2?w=800&q=80";
+  const finalImageUrl = (isShawarma && !dish.image_url) ? fallbackShawarmaImage : dish.image_url;
+
+  const showImage = !!finalImageUrl && !imageError;
   const isInteractive = arState === "ready";
   const isLoading = arState === "loading";
   const hasModel = !!dish.model_url;
@@ -260,7 +264,7 @@ function MenuCard({
           
           {showImage ? (
             <img
-              src={isNearViewport ? dish.image_url : undefined}
+              src={isNearViewport ? finalImageUrl : undefined}
               alt={dish.name}
               loading="lazy"
               className="w-full h-full object-cover"
@@ -346,7 +350,7 @@ function MenuCard({
             {/* Image/3D Area */}
             <div className="w-full aspect-[16/10] relative bg-black/40 border-b border-white/5 shrink-0">
               {showImage ? (
-                <img src={dish.image_url} alt={dish.name} className="w-full h-full object-cover" />
+                <img src={finalImageUrl} alt={dish.name} className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-5xl">🍽️</div>
               )}

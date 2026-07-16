@@ -12,26 +12,26 @@ import { cn } from "@/lib/utils";
 const bentoSteps = [
   {
     icon: ScanLine,
-    title: "Browse Menu",
-    desc: "Scan a QR code at your table to open the beautiful digital menu instantly on your browser.",
+    title: "Explore",
+    desc: "Browse our hand-crafted digital menu to discover your next favorite dish.",
     span: "col-span-1 md:col-span-2 row-span-1",
   },
   {
     icon: Sparkles,
-    title: "3D Orbit",
-    desc: "Rotate, zoom, and explore details from every angle.",
+    title: "Interact",
+    desc: "Tap any dish to load its 3D model. Rotate and zoom to see every delicious detail.",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
     icon: Smartphone,
-    title: "View in Space",
-    desc: "Project the dish onto your table using AR at 1:1 scale.",
+    title: "Visualize",
+    desc: "Project the dish directly onto your table using AR to see the exact portion size.",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
     icon: ChefHat,
     title: "Order",
-    desc: "Call your server to place the order confidently.",
+    desc: "Call your server to place your order with complete confidence.",
     span: "col-span-1 md:col-span-2 row-span-1",
   },
 ];
@@ -76,7 +76,7 @@ export default function HomePage() {
             <span className="text-gold italic font-light">Culinary Art.</span>
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 font-sans font-light max-w-xl mb-10 leading-relaxed">
-            Experience our masterpiece dishes in stunning 3D before you order. A multi-sensory preview of what awaits.
+            See exactly what you're ordering in stunning 3D. A new dimension of fine dining, right on your table.
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
             <Link href="/menu" className="w-full sm:w-auto">
@@ -101,11 +101,11 @@ export default function HomePage() {
           </div>
           <div className="order-1 lg:order-2 space-y-8 animate-fade-up">
             <h2 className="font-heading text-4xl md:text-6xl text-foreground leading-tight">
-              Tasting with <br />
-              <span className="text-terracotta italic font-light">your eyes first.</span>
+              A feast for <br />
+              <span className="text-terracotta italic font-light">the eyes.</span>
             </h2>
             <p className="text-foreground/60 font-sans text-lg md:text-xl font-light leading-relaxed">
-              We believe dining is an immersive art form. Before the first bite, the anticipation begins visually. Our curated menu isn't just a list of ingredients—it's a 3D gallery of culinary excellence, projected right onto your table.
+              Great food is meant to be seen. Before you even place your order, explore our dishes in interactive 3D and project them onto your table to see exactly what you'll be served.
             </p>
             <div className="pt-4 border-t border-white/10">
               <div className="flex items-center gap-6">
