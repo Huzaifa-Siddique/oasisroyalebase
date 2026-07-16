@@ -222,7 +222,7 @@ function AdminDashboardContent() {
             tag="Administration"
             title={t("admin.title")}
             subtitle={t("admin.subtitle")}
-            align={dir === "rtl" ? "right" : "left"}
+            align="left"
             className="!mb-0"
           />
         </div>
