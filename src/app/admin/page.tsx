@@ -44,6 +44,10 @@ function AdminDashboardContent() {
     poster_url: "",
     ios_src: "",
     is_available: true,
+    allergens_en: "",
+    allergens_ar: "",
+    prep_time_en: "",
+    prep_time_ar: "",
   });
 
   const fetchDishes = useCallback(async () => {
@@ -79,6 +83,10 @@ function AdminDashboardContent() {
       poster_url: "",
       ios_src: "",
       is_available: true,
+      allergens_en: "",
+      allergens_ar: "",
+      prep_time_en: "",
+      prep_time_ar: "",
     });
     setIsDishModalOpen(true);
   };
@@ -98,6 +106,10 @@ function AdminDashboardContent() {
       poster_url: dish.poster_url || "",
       ios_src: dish.ios_src || "",
       is_available: dish.is_available ?? true,
+      allergens_en: dish.metadata?.allergens_en || "",
+      allergens_ar: dish.metadata?.allergens_ar || "",
+      prep_time_en: dish.metadata?.prep_time_en || "",
+      prep_time_ar: dish.metadata?.prep_time_ar || "",
     });
     setIsDishModalOpen(true);
   };
@@ -109,10 +121,17 @@ function AdminDashboardContent() {
       return;
     }
 
+    const { allergens_en, allergens_ar, prep_time_en, prep_time_ar, ...restForm } = dishForm;
     const payload = {
-      ...dishForm,
-      price: Number(dishForm.price),
-      metadata: editingDish?.metadata || {},
+      ...restForm,
+      price: Number(restForm.price),
+      metadata: {
+        ...(editingDish?.metadata || {}),
+        allergens_en,
+        allergens_ar,
+        prep_time_en,
+        prep_time_ar,
+      },
     };
 
     try {
@@ -435,6 +454,37 @@ function AdminDashboardContent() {
                   className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-white/[0.05] transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
                 />
               </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input
+                label="Allergens (English)"
+                value={dishForm.allergens_en}
+                onChange={(e) => setDishForm({ ...dishForm, allergens_en: e.target.value })}
+                placeholder="e.g. Gluten Free, Nuts"
+              />
+              <Input
+                label="Allergens (Arabic)"
+                value={dishForm.allergens_ar}
+                onChange={(e) => setDishForm({ ...dishForm, allergens_ar: e.target.value })}
+                placeholder="e.g. خالي من الغلوتين"
+                dir="rtl"
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input
+                label="Prep Time (English)"
+                value={dishForm.prep_time_en}
+                onChange={(e) => setDishForm({ ...dishForm, prep_time_en: e.target.value })}
+                placeholder="e.g. 15 - 20 mins"
+              />
+              <Input
+                label="Prep Time (Arabic)"
+                value={dishForm.prep_time_ar}
+                onChange={(e) => setDishForm({ ...dishForm, prep_time_ar: e.target.value })}
+                placeholder="e.g. ١٥ - ٢٠ دقيقة"
+                dir="rtl"
+              />
             </div>
             
             <Input

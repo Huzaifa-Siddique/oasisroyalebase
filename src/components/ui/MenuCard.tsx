@@ -144,6 +144,9 @@ function MenuCard({
   const displayName = dir === "rtl" && dish.name_ar ? dish.name_ar : dish.name;
   const displayDescription = dir === "rtl" && dish.description_ar ? dish.description_ar : dish.description;
   const displayCategory = dir === "rtl" && dish.category_ar ? dish.category_ar : dish.category;
+  
+  const displayAllergens = dir === "rtl" && dish.metadata?.allergens_ar ? dish.metadata.allergens_ar : (dish.metadata?.allergens_en || "");
+  const displayPrepTime = dir === "rtl" && dish.metadata?.prep_time_ar ? dish.metadata.prep_time_ar : (dish.metadata?.prep_time_en || "");
 
   return (
     <div
@@ -254,7 +257,7 @@ function MenuCard({
                 <path d="M2 17l10 5 10-5" />
                 <path d="M2 12l10 5 10-5" />
               </svg>
-              Tap to Orbit 3D
+              {t("menu.tap_orbit") || "Tap to Orbit 3D"}
             </div>
           </div>
         )}
@@ -387,23 +390,29 @@ function MenuCard({
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xs text-foreground/45 font-heading uppercase tracking-wider">Description</h4>
+                  <h4 className="text-xs text-foreground/45 font-heading uppercase tracking-wider">{t("menu.description") || "Description"}</h4>
                   <p className="text-sm text-foreground/80 leading-relaxed font-sans">
                     {displayDescription || "A delicious culinary masterpiece crafted with fresh premium ingredients and styled to perfection."}
                   </p>
                 </div>
 
                 {/* Info Grid */}
-                <div className="grid grid-cols-2 gap-4 border-t border-white/5 pt-4">
-                  <div>
-                    <span className="text-[10px] text-foreground/40 block font-heading uppercase tracking-widest">Allergens</span>
-                    <span className="text-xs text-foreground/80 font-mono mt-1 block">Gluten Free, Nuts Free</span>
+                {(displayAllergens || displayPrepTime) && (
+                  <div className="grid grid-cols-2 gap-4 border-t border-white/5 pt-4">
+                    {displayAllergens && (
+                      <div>
+                        <span className="text-[10px] text-foreground/40 block font-heading uppercase tracking-widest">{t("menu.allergens") || "Allergens"}</span>
+                        <span className="text-xs text-foreground/80 font-mono mt-1 block">{displayAllergens}</span>
+                      </div>
+                    )}
+                    {displayPrepTime && (
+                      <div>
+                        <span className="text-[10px] text-foreground/40 block font-heading uppercase tracking-widest">{t("menu.prep_time") || "Prep Time"}</span>
+                        <span className="text-xs text-foreground/80 font-mono mt-1 block">{displayPrepTime}</span>
+                      </div>
+                    )}
                   </div>
-                  <div>
-                    <span className="text-[10px] text-foreground/40 block font-heading uppercase tracking-widest">Prep Time</span>
-                    <span className="text-xs text-foreground/80 font-mono mt-1 block">15 - 20 mins</span>
-                  </div>
-                </div>
+                )}
               </div>
 
               <div className="space-y-3 pt-4 border-t border-white/5">
