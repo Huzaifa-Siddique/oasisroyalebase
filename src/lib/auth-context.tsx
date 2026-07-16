@@ -87,7 +87,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           if (!p) {
             p = {
               id: session.user.id,
-              email: session.user.email,
+              email: session.user.email || "",
               name: "Admin",
               role: "admin",
             };
