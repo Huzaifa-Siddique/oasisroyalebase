@@ -15,9 +15,18 @@ CREATE TABLE IF NOT EXISTS profiles (
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "profiles_select_own" ON profiles FOR SELECT USING (auth.uid() = id);
-CREATE POLICY "profiles_select_admin" ON profiles FOR SELECT USING (
-  EXISTS (SELECT 1 FROM profiles p WHERE p.id = auth.uid() AND p.role = 'admin')
-);
+-- Safe helper function to check admin status without triggering infinite recursion
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS boolean AS $$
+DECLARE
+  status boolean;
+BEGIN
+  SELECT (role = 'admin') INTO status FROM profiles WHERE id = auth.uid();
+  RETURN coalesce(status, false);
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE POLICY "profiles_select_admin" ON profiles FOR SELECT USING ( public.is_admin() );
 CREATE POLICY "profiles_insert_public" ON profiles FOR INSERT WITH CHECK (true);
 CREATE POLICY "profiles_update_own" ON profiles FOR UPDATE USING (auth.uid() = id);
 
@@ -71,21 +80,15 @@ CREATE POLICY "Dishes are viewable by everyone"
 -- Restrict edit operations to authenticated admin users only
 CREATE POLICY "Dishes insertable by admin"
   ON dishes FOR INSERT
-  WITH CHECK (
-    EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
-  );
+  WITH CHECK ( public.is_admin() );
 
 CREATE POLICY "Dishes updatable by admin"
   ON dishes FOR UPDATE
-  USING (
-    EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
-  );
+  USING ( public.is_admin() );
 
 CREATE POLICY "Dishes deletable by admin"
   ON dishes FOR DELETE
-  USING (
-    EXISTS (SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
-  );
+  USING ( public.is_admin() );
 
 -- =====================================================
 -- SEED DATA: Insert default item to test
