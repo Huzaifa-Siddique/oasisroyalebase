@@ -14,7 +14,7 @@ const bentoSteps = [
     icon: ScanLine,
     title: "Explore",
     desc: "Browse our hand-crafted digital menu to discover your next favorite dish.",
-    span: "col-span-1 md:col-span-2 row-span-1",
+    span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
     icon: Sparkles,
@@ -27,12 +27,6 @@ const bentoSteps = [
     title: "Visualize",
     desc: "Project the dish directly onto your table using AR to see the exact portion size.",
     span: "col-span-1 md:col-span-1 row-span-1",
-  },
-  {
-    icon: ChefHat,
-    title: "Order",
-    desc: "Call your server to place your order with complete confidence.",
-    span: "col-span-1 md:col-span-2 row-span-1",
   },
 ];
 

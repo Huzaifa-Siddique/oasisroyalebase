@@ -169,16 +169,16 @@ export default function MenuClient() {
   return (
     <main className="min-h-screen pb-32 pt-28 sm:pt-32">
       <div className="max-w-7xl mx-auto px-6 py-6 sm:py-12">
-        <div className="text-center mb-12">
-          <span className="text-gold text-sm font-heading tracking-[0.2em] uppercase">
-            Discover
+        <div className="relative rounded-3xl overflow-hidden mb-16 bg-gradient-to-b from-[#0a0a0a] to-transparent border border-white/5 p-10 md:p-16 text-center flex flex-col items-center justify-center">
+          <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-transparent opacity-50 pointer-events-none"></div>
+          <span className="text-gold text-xs font-heading tracking-[0.3em] uppercase mb-4 relative z-10">
+            The Collection
           </span>
-          <h1 className="font-heading text-4xl md:text-6xl text-foreground mt-3">
-            Our Menu
+          <h1 className="font-heading text-5xl md:text-7xl text-foreground mt-2 relative z-10">
+            Culinary <span className="text-gold italic font-light">Masterpieces</span>
           </h1>
-          <p className="text-foreground/60 mt-4 max-w-xl mx-auto">
-            Explore our carefully curated selection of dishes, each crafted
-            to elevate your dining experience in 3D and Augmented Reality.
+          <p className="text-foreground/60 mt-6 max-w-2xl mx-auto font-sans font-light text-lg relative z-10 leading-relaxed">
+            Explore our carefully curated selection of dishes. Tap any masterpiece to view it in stunning 3D and project it onto your table.
           </p>
         </div>
 
@@ -207,9 +207,9 @@ export default function MenuClient() {
           <>
             <div
               ref={categoryBarRef}
-              className="sticky top-0 z-30 -mx-6 px-6 py-3 mb-8 backdrop-blur-xl bg-[#050505]/80 border-b border-white/5 overflow-x-auto scrollbar-hide"
+              className="sticky top-20 sm:top-24 z-30 mb-12 flex justify-center w-full pointer-events-none"
             >
-              <div className="flex gap-2 items-center">
+              <div className="flex gap-2 items-center bg-[#0a0a0a]/70 backdrop-blur-2xl border border-white/10 p-2 rounded-full overflow-x-auto scrollbar-hide shadow-2xl pointer-events-auto max-w-full">
                 {user && (
                   <button
                     onClick={() => {
@@ -249,12 +249,15 @@ export default function MenuClient() {
                   key={category}
                   ref={(el) => setCategoryRef(category, el)}
                   data-category={category}
-                  className="mb-12 scroll-mt-24"
+                  className="mb-16 scroll-mt-32"
                 >
-                  <h2 className="font-heading text-2xl text-foreground mb-6 border-l-2 border-gold/45 pl-3">
-                    {category}
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="flex items-center gap-4 mb-8">
+                    <h2 className="font-heading text-3xl md:text-4xl text-foreground">
+                      {category}
+                    </h2>
+                    <div className="h-[1px] flex-1 bg-gradient-to-r from-gold/30 to-transparent"></div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
                     {groupedDishes[category].map((dish) => (
                       <MenuCard
                         key={dish.id}

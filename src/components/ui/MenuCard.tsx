@@ -295,9 +295,22 @@ function MenuCard({
         </div>
 
         {/* Action Buttons */}
-        {hasModel && arSupported && (
-          <div className="flex">
-            {/* View in AR Button (only show if model_url is present and device supports AR) */}
+        <div className="flex gap-2 mt-2">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsDetailsOpen(true);
+            }}
+            className={cn(
+              "flex-1 min-h-[44px] rounded-xl bg-white/5 text-foreground/80 text-xs font-heading tracking-wider uppercase border border-white/10",
+              "flex items-center justify-center transition-all duration-200 active:scale-[0.97]",
+              "hover:bg-white/10 hover:text-foreground"
+            )}
+          >
+            Details
+          </button>
+          
+          {hasModel && arSupported && (
             <button
               onClick={async (e) => {
                 e.stopPropagation();
@@ -308,10 +321,9 @@ function MenuCard({
                 }
               }}
               className={cn(
-                "flex-1 min-h-[44px] rounded-xl bg-teal/20 text-teal-300 text-xs font-heading tracking-wider uppercase border border-teal/20",
-                "flex items-center justify-center gap-1.5",
-                "transition-all duration-200 active:scale-[0.97]",
-                "hover:bg-teal/30 hover:border-teal/40"
+                "flex-1 min-h-[44px] rounded-xl bg-gold/10 text-gold text-xs font-heading tracking-wider uppercase border border-gold/20",
+                "flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-[0.97]",
+                "hover:bg-gold/20 hover:border-gold/30"
               )}
               title="View in your space using Augmented Reality"
             >
@@ -320,10 +332,10 @@ function MenuCard({
                 <path d="M2 17l10 5 10-5" />
                 <path d="M2 12l10 5 10-5" />
               </svg>
-              View in Space
+              AR View
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Dish Details Dialog Modal */}
