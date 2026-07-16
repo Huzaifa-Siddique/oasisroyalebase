@@ -32,7 +32,12 @@ export async function POST(request: Request) {
       .eq("id", data.user.id)
       .single();
 
-    const resolvedRole = email === "siddiquehuzaifa248@gmail.com" ? "admin" : (profile?.role || "customer");
+    const emailLower = email.toLowerCase();
+    const isAdminEmail = emailLower === "siddiquehuzaifa248@gmail.com" || 
+                         emailLower === "owner@restaurant.com" || 
+                         emailLower === "moralesmiles67000@gmail.com";
+    
+    const resolvedRole = isAdminEmail ? "admin" : (profile?.role || "customer");
 
     const response = NextResponse.json({
       user: { id: data.user.id, email: data.user.email },
