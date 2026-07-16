@@ -40,6 +40,7 @@ export function Modal({ open, onClose, children, title, className }: ModalProps)
         className={cn(
           "relative w-full max-w-lg rounded-2xl bg-[#0A0A0A] border border-white/10 p-6 shadow-2xl",
           "animate-in fade-in zoom-in-95 duration-200",
+          "max-h-[90vh] overflow-y-auto",
           className,
         )}
       >
