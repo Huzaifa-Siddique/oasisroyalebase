@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useCallback, memo } from "react";
 import { cn, formatPrice } from "@/lib/utils";
 import type { Dish } from "@/lib/supabase-types";
-import { AlertCircle, Heart } from "lucide-react";
+import { AlertCircle, Heart, X } from "lucide-react";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { arSingleton, ARState } from "@/lib/ar-singleton";
 import { useCardVirtualization } from "@/hooks/useCardVirtualization";
@@ -32,6 +32,7 @@ function MenuCard({
   const [imageError, setImageError] = useState(false);
   const [arState, setArState] = useState<ARState>("idle");
   const [arSupported, setArSupported] = useState(false);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
@@ -274,10 +275,13 @@ function MenuCard({
       </div>
 
       {/* Details & Action Section */}
-      <div className="p-4 flex flex-col flex-1 justify-between gap-4 bg-[#080808]/90">
+      <div 
+        onClick={() => setIsDetailsOpen(true)}
+        className="p-4 flex flex-col flex-1 justify-between gap-4 bg-[#080808]/90 hover:bg-white/[0.02] transition-colors"
+      >
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-heading text-lg text-foreground truncate">{dish.name}</h3>
+            <h3 className="font-heading text-lg text-foreground truncate group-hover:text-gold transition-colors">{dish.name}</h3>
             <span className="text-gold font-heading text-sm flex-shrink-0">
               {formatPrice(dish.price)}
             </span>
@@ -316,6 +320,95 @@ function MenuCard({
           </div>
         )}
       </div>
+
+      {/* Dish Details Dialog Modal */}
+      {isDetailsOpen && (
+        <div 
+          className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-all animate-fade-in"
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsDetailsOpen(false);
+          }}
+        >
+          <div 
+            className="relative w-full max-w-xl bg-gradient-to-b from-[#0f1b20] to-[#050b0d] border border-gold/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button 
+              onClick={() => setIsDetailsOpen(false)}
+              className="absolute top-4 right-4 z-50 p-2 rounded-full bg-black/60 border border-white/10 text-foreground/70 hover:text-gold transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Image/3D Area */}
+            <div className="w-full aspect-[16/10] relative bg-black/40 border-b border-white/5 shrink-0">
+              {showImage ? (
+                <img src={dish.image_url} alt={dish.name} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-5xl">🍽️</div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+            </div>
+
+            {/* Content Area */}
+            <div className="p-6 flex flex-col justify-between overflow-y-auto gap-6">
+              <div className="space-y-4">
+                <div>
+                  <span className="text-[10px] text-gold font-heading tracking-widest uppercase px-2 py-0.5 rounded bg-gold/10 border border-gold/15">
+                    {dish.category}
+                  </span>
+                  <h2 className="font-heading text-2xl text-foreground mt-2">{dish.name}</h2>
+                  <p className="text-gold font-heading font-semibold text-lg mt-1">{formatPrice(dish.price)}</p>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="text-xs text-foreground/45 font-heading uppercase tracking-wider">Description</h4>
+                  <p className="text-sm text-foreground/80 leading-relaxed font-sans">
+                    {dish.description || "A delicious culinary masterpiece crafted with fresh premium ingredients and styled to perfection."}
+                  </p>
+                </div>
+
+                {/* Info Grid */}
+                <div className="grid grid-cols-2 gap-4 border-t border-white/5 pt-4">
+                  <div>
+                    <span className="text-[10px] text-foreground/40 block font-heading uppercase tracking-widest">Allergens</span>
+                    <span className="text-xs text-foreground/80 font-mono mt-1 block">Gluten Free, Nuts Free</span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-foreground/40 block font-heading uppercase tracking-widest">Prep Time</span>
+                    <span className="text-xs text-foreground/80 font-mono mt-1 block">15 - 20 mins</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3 pt-4 border-t border-white/5">
+                {hasModel && arSupported && (
+                  <button
+                    onClick={async () => {
+                      try {
+                        await launchAR(dish.model_url!, dish.ios_src);
+                      } catch (err) {
+                        console.error("Failed to launch AR:", err);
+                      }
+                    }}
+                    className="w-full min-h-[46px] rounded-xl bg-teal/20 text-teal-300 text-xs font-heading tracking-wider uppercase border border-teal/20 flex items-center justify-center gap-1.5 hover:bg-teal/30 active:scale-95 transition-all"
+                  >
+                    View in Space (AR)
+                  </button>
+                )}
+                <button
+                  onClick={() => setIsDetailsOpen(false)}
+                  className="w-full min-h-[46px] rounded-xl bg-white/5 border border-white/10 text-foreground/80 hover:bg-white/10 hover:text-foreground text-xs font-heading tracking-wider uppercase flex items-center justify-center active:scale-95 transition-all"
+                >
+                  Close Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

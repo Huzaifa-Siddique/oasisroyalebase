@@ -89,7 +89,12 @@ class ARSingletonManager {
     },
     onStateChange: (state: ARState, error?: string) => void
   ) {
-    // 1. Cancel any pending state transition/load
+    // 1. Detach old container first if it differs
+    if (this.currentContainer !== container) {
+      this.detach();
+    }
+
+    // 2. Cancel any pending state transition/load
     if (this.abortController) {
       this.abortController.abort();
     }
@@ -100,13 +105,13 @@ class ARSingletonManager {
     this.notify("loading");
 
     try {
-      // 2. Ensure script is loaded and custom element is defined
+      // 3. Ensure script is loaded and custom element is defined
       await loadModelViewerScript();
       if (signal.aborted) return;
       await customElements.whenDefined("model-viewer");
       if (signal.aborted) return;
 
-      // 3. Lazy initialize the single model-viewer DOM element
+      // 4. Lazy initialize the single model-viewer DOM element
       if (!this.node) {
         this.node = createModelViewer();
         this.node.addEventListener("load", this.onLoadBound);
@@ -116,7 +121,7 @@ class ARSingletonManager {
       const prevSrc = this.node.getAttribute("src");
       const isSameSrc = prevSrc === opts.src;
 
-      // 4. Update attributes on the single instance
+      // 5. Update attributes on the single instance
       this.node.setAttribute("src", opts.src);
       this.node.setAttribute("alt", opts.alt || "3D Model");
       if (opts.poster) {
@@ -130,9 +135,8 @@ class ARSingletonManager {
         this.node.removeAttribute("ios-src");
       }
 
-      // 5. Reparent the DOM node to the target card container
+      // 6. Reparent the DOM node to the target card container
       if (this.currentContainer !== container) {
-        this.detach(); // Detach from previous container
         this.currentContainer = container;
         container.appendChild(this.node);
       }
