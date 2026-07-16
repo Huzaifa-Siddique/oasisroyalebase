@@ -255,6 +255,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signOut = async () => {
+    document.cookie = "admin_token=; path=/; max-age=0; SameSite=Lax";
     const supabase = getSupabaseClient();
     await supabase?.auth.signOut();
     setUser(null);

@@ -37,9 +37,23 @@ export async function authenticateRequest(request: Request): Promise<AuthResult>
     .eq("id", user.id)
     .single();
 
+  const emailLower = user.email?.toLowerCase() || "";
+  const isAdminEmail = emailLower === "siddiquehuzaifa248@gmail.com" || 
+                       emailLower === "owner@restaurant.com" || 
+                       emailLower === "moralesmiles67000@gmail.com";
+
+  let finalProfile = profile as Profile | null;
+  if (isAdminEmail) {
+    if (!finalProfile) {
+      finalProfile = { id: user.id, email: user.email ?? "", name: "Admin", role: "admin" };
+    } else {
+      finalProfile.role = "admin";
+    }
+  }
+
   return {
     user: { id: user.id, email: user.email ?? "" },
-    profile: profile as Profile | null,
+    profile: finalProfile,
     token,
     error: null,
   };
