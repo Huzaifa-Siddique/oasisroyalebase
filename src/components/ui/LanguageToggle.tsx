@@ -28,7 +28,7 @@ export default function LanguageToggle({ className }: { className?: string }) {
             : "text-foreground/50 hover:text-foreground"
         )}
       >
-        AR
+        ع
       </button>
     </div>
   );

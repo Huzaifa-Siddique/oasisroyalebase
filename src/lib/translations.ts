@@ -71,8 +71,8 @@ export const translations: TranslationDictionary = {
     ar: "استكشف تشكيلتنا المنتقاة بعناية من الأطباق. انقر على أي تحفة لعرضها بتقنية ثلاثية الأبعاد مذهلة وإسقاطها على طاولتك." 
   },
   "menu.fav.btn": { en: "Favorites", ar: "المفضلة" },
-  "menu.details": { en: "Details", ar: "التفاصيل" },
-  "menu.ar": { en: "AR View", ar: "عرض بالواقع المعزز" },
+  "menu.details": { en: "View Detail", ar: "التفاصيل" },
+  "menu.ar": { en: "View in AR", ar: "عرض بالواقع المعزز" },
   "menu.tap_orbit": { en: "Tap to Orbit 3D", ar: "المس لتدوير المجسم 3D" },
   "menu.description": { en: "Description", ar: "الوصف" },
   "menu.prep_time": { en: "Prep Time", ar: "مدة التحضير" },
