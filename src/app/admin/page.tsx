@@ -21,7 +21,10 @@ import { Button, Input, Modal } from "@/components/ui";
 import { toast } from "sonner";
 import type { Dish } from "@/lib/supabase-types";
 
+import { useLanguage } from "@/lib/language-context";
+
 function AdminDashboardContent() {
+  const { t, dir } = useLanguage();
   const [dishes, setDishes] = useState<Dish[]>([]);
   const [loading, setLoading] = useState(true);
   const [dishSearch, setDishSearch] = useState("");
@@ -201,7 +204,7 @@ function AdminDashboardContent() {
         <nav className="flex-1 space-y-2">
           <button className="flex items-center gap-3 w-full px-4 py-3 bg-gold/10 text-gold rounded-xl text-sm font-medium transition-colors border border-gold/20 shadow-[0_0_15px_rgba(212,175,55,0.05)]">
             <Edit2 className="w-4 h-4" />
-            Menu Management
+            {t("admin.title")}
           </button>
         </nav>
         <div className="pt-6 border-t border-white/5">
@@ -217,9 +220,9 @@ function AdminDashboardContent() {
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-white/5 pb-6">
           <SectionHeader
             tag="Administration"
-            title="Menu Management"
-            subtitle="Manage your restaurant menu items, categories, and 3D/AR models."
-            align="left"
+            title={t("admin.title")}
+            subtitle={t("admin.subtitle")}
+            align={dir === "rtl" ? "right" : "left"}
             className="!mb-0"
           />
         </div>
@@ -227,15 +230,15 @@ function AdminDashboardContent() {
         {/* Dashboard Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-gold/20 transition-all bg-white/[0.01]">
-            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">Total Dishes</span>
+            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">{t("admin.stats.total")}</span>
             <span className="text-4xl font-heading text-foreground">{dishes.length}</span>
           </GlassCard>
           <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-teal-400/20 transition-all bg-white/[0.01]">
-            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">Active Dishes</span>
+            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">{t("admin.stats.active")}</span>
             <span className="text-4xl font-heading text-teal-400">{activeCount}</span>
           </GlassCard>
           <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-gold/20 transition-all bg-white/[0.01]">
-            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">Categories</span>
+            <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">{t("admin.stats.cats")}</span>
             <span className="text-4xl font-heading text-gold">{categoriesCount}</span>
           </GlassCard>
         </div>
@@ -243,13 +246,13 @@ function AdminDashboardContent() {
         {/* Toolbar */}
         <div className="flex flex-col sm:flex-row gap-4 items-center justify-between border-b border-white/10 pb-4">
           <div className="relative w-full sm:max-w-xs">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-foreground/35" />
+            <Search className={cn("absolute top-2.5 h-4 w-4 text-foreground/35", dir === "rtl" ? "right-3" : "left-3")} />
             <input
               type="text"
-              placeholder="Search dish, category..."
+              placeholder={t("admin.search")}
               value={dishSearch}
               onChange={(e) => setDishSearch(e.target.value)}
-              className="pl-9 pr-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-foreground placeholder:text-foreground/30 focus:border-gold/40 focus:bg-white/[0.05] focus:outline-none w-full transition-all"
+              className={cn("py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-foreground placeholder:text-foreground/30 focus:border-gold/40 focus:bg-white/[0.05] focus:outline-none w-full transition-all", dir === "rtl" ? "pr-9 pl-3" : "pl-9 pr-3")}
             />
           </div>
           <button
@@ -257,14 +260,14 @@ function AdminDashboardContent() {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold text-background font-heading text-xs tracking-wider uppercase font-bold hover:bg-gold/90 transition-all cursor-pointer shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] w-full sm:w-auto justify-center hover:scale-105 active:scale-95"
           >
             <Plus className="w-4 h-4" />
-            Add New Dish
+            {t("admin.add")}
           </button>
         </div>
 
         {/* Dishes list */}
-        {filteredDishes.length === 0 ? (
-          <GlassCard className="text-center py-16 text-foreground/30">No dishes found.</GlassCard>
-        ) : (
+        {filteredDishes.length === 0 ?
+          <GlassCard className="text-center py-16 text-foreground/30">{t("admin.empty")}</GlassCard>
+        : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredDishes.map((dish) => (
               <GlassCard key={dish.id} className={cn("flex flex-col hover:border-gold/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.05)] transition-all duration-300 relative overflow-hidden group bg-white/[0.01] p-0", !dish.is_available && "opacity-50 grayscale-[50%]")}>

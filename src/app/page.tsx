@@ -135,14 +135,14 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className={cn("pb-12 overflow-x-auto snap-x snap-mandatory scrollbar-hide", dir === "rtl" ? "pr-6 md:pr-[max(1.5rem,calc((100vw-80rem)/2))]" : "pl-6 md:pl-[max(1.5rem,calc((100vw-80rem)/2))]")}>
-          <div className={cn("flex gap-6 w-max", dir === "rtl" ? "pl-6" : "pr-6")}>
+        <div dir="ltr" className="pb-12 overflow-x-auto snap-x snap-mandatory scrollbar-hide pl-6 md:pl-[max(1.5rem,calc((100vw-80rem)/2))]">
+          <div className="flex gap-6 w-max pr-6">
             {loading ? (
               [1, 2, 3].map((i) => (
                 <div key={i} className="w-[300px] md:w-[400px] aspect-[4/5] glassmorphism rounded-3xl animate-pulse shrink-0 snap-center" />
               ))
             ) : featuredDishes.length === 0 ? (
-              <p className="text-foreground/40 font-sans px-4">{t("feat.empty")}</p>
+              <p className="text-foreground/40 font-sans px-4" dir={dir}>{t("feat.empty")}</p>
             ) : (
               featuredDishes.map((dish) => (
                 <div key={dish.id} className="w-[300px] md:w-[400px] shrink-0 snap-center transition-transform hover:scale-[1.02] duration-500">
@@ -155,9 +155,9 @@ export default function HomePage() {
             <div className="w-[150px] md:w-[200px] shrink-0 snap-center flex items-center justify-center">
               <Link href="/menu" className="flex flex-col items-center gap-4 text-foreground/40 hover:text-gold transition-colors group">
                 <div className="w-16 h-16 rounded-full border border-current flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <ArrowRight className={cn("w-6 h-6", dir === "rtl" && "rotate-180")} />
+                  <ArrowRight className="w-6 h-6" />
                 </div>
-                <span className="text-xs uppercase tracking-widest font-sans font-semibold">{t("feat.exploreall")}</span>
+                <span className="text-xs uppercase tracking-widest font-sans font-semibold" dir={dir}>{t("feat.exploreall")}</span>
               </Link>
             </div>
           </div>

@@ -96,7 +96,8 @@ export default function Header() {
       <div 
         className={cn(
           "md:hidden absolute -bottom-14 right-2 transition-all duration-300",
-          open ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"
+          open ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto",
+          !visible && "opacity-0 pointer-events-none translate-y-[-20px]"
         )}
       >
         <LanguageToggle className="shadow-lg backdrop-blur-xl bg-[#0a0a0a]/80" />

@@ -63,6 +63,7 @@ export const translations: TranslationDictionary = {
 
   // Menu Page
   "menu.badge": { en: "The Collection", ar: "المجموعة" },
+  "menu.cat.all": { en: "All", ar: "الكل" },
   "menu.title1": { en: "Culinary", ar: "تحف" },
   "menu.title2": { en: "Masterpieces", ar: "الطهي" },
   "menu.desc": { 
@@ -84,4 +85,13 @@ export const translations: TranslationDictionary = {
   "footer.rights": { en: "All rights reserved.", ar: "جميع الحقوق محفوظة." },
   "footer.privacy": { en: "Privacy Policy", ar: "سياسة الخصوصية" },
   "footer.terms": { en: "Terms of Service", ar: "شروط الخدمة" },
+  // Admin Panel
+  "admin.title": { en: "Menu Management", ar: "إدارة القائمة" },
+  "admin.subtitle": { en: "Manage your restaurant menu items, categories, and 3D/AR models.", ar: "قم بإدارة عناصر قائمة مطعمك، والفئات، والنماذج ثلاثية الأبعاد." },
+  "admin.stats.total": { en: "Total Dishes", ar: "إجمالي الأطباق" },
+  "admin.stats.active": { en: "Active Dishes", ar: "الأطباق النشطة" },
+  "admin.stats.cats": { en: "Categories", ar: "الفئات" },
+  "admin.search": { en: "Search dish, category...", ar: "ابحث عن طبق، فئة..." },
+  "admin.add": { en: "Add New Dish", ar: "إضافة طبق جديد" },
+  "admin.empty": { en: "No dishes found.", ar: "لم يتم العثور على أطباق." },
 };
