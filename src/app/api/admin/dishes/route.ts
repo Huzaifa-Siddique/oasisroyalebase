@@ -11,9 +11,12 @@ export async function POST(request: Request) {
     const body = await request.json();
     const {
       name,
+      name_ar,
       description,
+      description_ar,
       price,
       category,
+      category_ar,
       image_url,
       model_url,
       poster_url,
@@ -30,9 +33,12 @@ export async function POST(request: Request) {
       .from("dishes")
       .insert({
         name,
+        name_ar: name_ar || null,
         description,
+        description_ar: description_ar || null,
         price: Number(price),
         category,
+        category_ar: category_ar || null,
         image_url: image_url || null,
         model_url: model_url || null,
         poster_url: poster_url || null,

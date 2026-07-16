@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { arSingleton, ARState } from "@/lib/ar-singleton";
 import { useCardVirtualization } from "@/hooks/useCardVirtualization";
 import { canActivateAR, launchAR } from "@/lib/ar";
+import { useLanguage } from "@/lib/language-context";
 
 type MenuCardProps = {
   dish?: Dish;
@@ -35,6 +36,7 @@ function MenuCard({
   const [arSupported, setArSupported] = useState(false);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   
+  const { dir, t } = useLanguage();
   const canvasContainerRef = useRef<HTMLDivElement>(null);
 
   // Check AR support on mount
@@ -138,6 +140,10 @@ function MenuCard({
   const isInteractive = arState === "ready";
   const isLoading = arState === "loading";
   const hasModel = !!dish.model_url;
+
+  const displayName = dir === "rtl" && dish.name_ar ? dish.name_ar : dish.name;
+  const displayDescription = dir === "rtl" && dish.description_ar ? dish.description_ar : dish.description;
+  const displayCategory = dir === "rtl" && dish.category_ar ? dish.category_ar : dish.category;
 
   return (
     <div
@@ -265,7 +271,7 @@ function MenuCard({
           {showImage ? (
             <img
               src={isNearViewport ? finalImageUrl : undefined}
-              alt={dish.name}
+              alt={displayName}
               loading="lazy"
               className="w-full h-full object-cover"
               onLoad={() => setImageLoaded(true)}
@@ -286,12 +292,12 @@ function MenuCard({
       >
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-heading text-lg text-foreground truncate group-hover:text-gold transition-colors">{dish.name}</h3>
+            <h3 className="font-heading text-lg text-foreground truncate group-hover:text-gold transition-colors">{displayName}</h3>
             <span className="text-gold font-heading text-sm flex-shrink-0">
               {formatPrice(dish.price)}
             </span>
           </div>
-          <p className="text-sm text-foreground/60 line-clamp-2 leading-relaxed">{dish.description}</p>
+          <p className="text-sm text-foreground/60 line-clamp-2 leading-relaxed">{displayDescription}</p>
         </div>
 
         {/* Action Buttons */}
@@ -307,7 +313,7 @@ function MenuCard({
               "hover:bg-white/10 hover:text-foreground"
             )}
           >
-            Details
+            {t("menu.details") || "Details"}
           </button>
           
           {hasModel && arSupported && (
@@ -332,7 +338,7 @@ function MenuCard({
                 <path d="M2 17l10 5 10-5" />
                 <path d="M2 12l10 5 10-5" />
               </svg>
-              AR View
+              {t("menu.ar") || "AR View"}
             </button>
           )}
         </div>
@@ -374,16 +380,16 @@ function MenuCard({
               <div className="space-y-4">
                 <div>
                   <span className="text-[10px] text-gold font-heading tracking-widest uppercase px-2 py-0.5 rounded bg-gold/10 border border-gold/15">
-                    {dish.category}
+                    {displayCategory}
                   </span>
-                  <h2 className="font-heading text-2xl text-foreground mt-2">{dish.name}</h2>
+                  <h2 className="font-heading text-2xl text-foreground mt-2">{displayName}</h2>
                   <p className="text-gold font-heading font-semibold text-lg mt-1">{formatPrice(dish.price)}</p>
                 </div>
 
                 <div className="space-y-2">
                   <h4 className="text-xs text-foreground/45 font-heading uppercase tracking-wider">Description</h4>
                   <p className="text-sm text-foreground/80 leading-relaxed font-sans">
-                    {dish.description || "A delicious culinary masterpiece crafted with fresh premium ingredients and styled to perfection."}
+                    {displayDescription || "A delicious culinary masterpiece crafted with fresh premium ingredients and styled to perfection."}
                   </p>
                 </div>
 

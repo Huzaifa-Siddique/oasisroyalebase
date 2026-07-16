@@ -33,9 +33,12 @@ function AdminDashboardContent() {
 
   const [dishForm, setDishForm] = useState({
     name: "",
+    name_ar: "",
     description: "",
+    description_ar: "",
     price: "",
     category: "",
+    category_ar: "",
     image_url: "",
     model_url: "",
     poster_url: "",
@@ -65,9 +68,12 @@ function AdminDashboardContent() {
     setEditingDish(null);
     setDishForm({
       name: "",
+      name_ar: "",
       description: "",
+      description_ar: "",
       price: "",
       category: "",
+      category_ar: "",
       image_url: "",
       model_url: "",
       poster_url: "",
@@ -81,9 +87,12 @@ function AdminDashboardContent() {
     setEditingDish(dish);
     setDishForm({
       name: dish.name,
+      name_ar: dish.name_ar || "",
       description: dish.description || "",
+      description_ar: dish.description_ar || "",
       price: String(dish.price),
       category: dish.category,
+      category_ar: dish.category_ar || "",
       image_url: dish.image_url || "",
       model_url: dish.model_url || "",
       poster_url: dish.poster_url || "",
@@ -359,21 +368,37 @@ function AdminDashboardContent() {
       >
         <form onSubmit={handleSubmitDish} className="space-y-5">
           <div className="bg-[#0a0a0a] border border-white/5 p-4 rounded-xl space-y-4">
-            <Input
-              label="Dish Name *"
-              value={dishForm.name}
-              onChange={(e) => setDishForm({ ...dishForm, name: e.target.value })}
-              placeholder="e.g. Artisan Pizza"
-              required
-            />
-
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
-                label="Category *"
+                label="Dish Name (English) *"
+                value={dishForm.name}
+                onChange={(e) => setDishForm({ ...dishForm, name: e.target.value })}
+                placeholder="e.g. Artisan Pizza"
+                required
+              />
+              <Input
+                label="Dish Name (Arabic)"
+                value={dishForm.name_ar}
+                onChange={(e) => setDishForm({ ...dishForm, name_ar: e.target.value })}
+                placeholder="e.g. بيتزا أرتيزان"
+                dir="rtl"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Input
+                label="Category (English) *"
                 value={dishForm.category}
                 onChange={(e) => setDishForm({ ...dishForm, category: e.target.value })}
-                placeholder="e.g. Main, Dessert"
+                placeholder="e.g. Main"
                 required
+              />
+              <Input
+                label="Category (Arabic)"
+                value={dishForm.category_ar}
+                onChange={(e) => setDishForm({ ...dishForm, category_ar: e.target.value })}
+                placeholder="e.g. رئيسي"
+                dir="rtl"
               />
               <Input
                 label="Price ($) *"
@@ -386,16 +411,30 @@ function AdminDashboardContent() {
               />
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-heading tracking-wider uppercase text-foreground/50">
-                Description
-              </label>
-              <textarea
-                value={dishForm.description}
-                onChange={(e) => setDishForm({ ...dishForm, description: e.target.value })}
-                placeholder="Describe the dish ingredients and preparation..."
-                className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-white/[0.05] transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-heading tracking-wider uppercase text-foreground/50">
+                  Description (English)
+                </label>
+                <textarea
+                  value={dishForm.description}
+                  onChange={(e) => setDishForm({ ...dishForm, description: e.target.value })}
+                  placeholder="Describe the dish ingredients..."
+                  className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-white/[0.05] transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-heading tracking-wider uppercase text-foreground/50">
+                  Description (Arabic)
+                </label>
+                <textarea
+                  value={dishForm.description_ar}
+                  onChange={(e) => setDishForm({ ...dishForm, description_ar: e.target.value })}
+                  placeholder="وصف الطبق..."
+                  dir="rtl"
+                  className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-white/[0.05] transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
+                />
+              </div>
             </div>
             
             <Input

@@ -123,6 +123,12 @@ export default function MenuClient() {
 
   const categories = useMemo(() => Object.keys(groupedDishes), [groupedDishes]);
 
+  const getCategoryLabel = useCallback((category: string) => {
+    if (dir !== "rtl") return category;
+    const firstDish = groupedDishes[category]?.[0];
+    return (firstDish && firstDish.category_ar) ? firstDish.category_ar : category;
+  }, [dir, groupedDishes]);
+
   const categoryBarRef = useRef<HTMLDivElement>(null);
 
   const scrollToCategory = useCallback((category: string) => {
@@ -240,7 +246,7 @@ export default function MenuClient() {
                         : "bg-white/5 text-foreground/50 border border-white/5 hover:bg-white/10"
                     }`}
                   >
-                    {cat}
+                    {getCategoryLabel(cat)}
                   </button>
                 ))}
               </div>
@@ -256,7 +262,7 @@ export default function MenuClient() {
                 >
                   <div className="flex items-center gap-4 mb-8">
                     <h2 className="font-heading text-3xl md:text-4xl text-foreground">
-                      {category}
+                      {getCategoryLabel(category)}
                     </h2>
                     <div className={cn("h-[1px] flex-1 bg-gradient-to-r from-gold/30 to-transparent", dir === "rtl" && "bg-gradient-to-l")}></div>
                   </div>

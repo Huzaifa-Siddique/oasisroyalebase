@@ -21,9 +21,12 @@ export async function PATCH(
 
     const fields = [
       "name",
+      "name_ar",
       "description",
+      "description_ar",
       "price",
       "category",
+      "category_ar",
       "image_url",
       "model_url",
       "poster_url",

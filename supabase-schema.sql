@@ -58,9 +58,12 @@ CREATE OR REPLACE TRIGGER on_auth_user_created
 CREATE TABLE IF NOT EXISTS dishes (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   name text NOT NULL,
+  name_ar text,        -- Arabic translated name
   description text,
+  description_ar text, -- Arabic translated description
   price numeric(10, 2) NOT NULL,
   category text NOT NULL,
+  category_ar text,    -- Arabic translated category
   image_url text,
   model_url text,      -- URL for GLB 3D model (Android & Desktop Orbit)
   poster_url text,     -- Placeholder/poster image before 3D model loads
@@ -93,6 +96,6 @@ CREATE POLICY "Dishes deletable by admin"
 -- =====================================================
 -- SEED DATA: Insert default item to test
 -- =====================================================
-INSERT INTO dishes (name, description, price, category, image_url, model_url, poster_url, ios_src, is_available) VALUES
-  ('Artisan Pizza', 'Wood-fired pizza with fresh mozzarella, basil, and San Marzano tomatoes.', 22.99, 'Main', 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600', '/models/pizza.glb', '/models/pizza-placeholder.webp', '/models/pizza.usdz', true)
+INSERT INTO dishes (name, name_ar, description, description_ar, price, category, category_ar, image_url, model_url, poster_url, ios_src, is_available) VALUES
+  ('Artisan Pizza', 'بيتزا أرتيزان', 'Wood-fired pizza with fresh mozzarella, basil, and San Marzano tomatoes.', 'بيتزا مخبوزة على الحطب مع الموزاريلا الطازجة، الريحان، وطماطم سان مارزانو.', 22.99, 'Main', 'الطبق الرئيسي', 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600', '/models/pizza.glb', '/models/pizza-placeholder.webp', '/models/pizza.usdz', true)
 ON CONFLICT DO NOTHING;

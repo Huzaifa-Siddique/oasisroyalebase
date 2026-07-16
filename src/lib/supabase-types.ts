@@ -1,9 +1,12 @@
 export type Dish = {
   id: string;
   name: string;
+  name_ar?: string | null;
   description: string;
+  description_ar?: string | null;
   price: number;
   category: string;
+  category_ar?: string | null;
   image_url: string;
   model_url?: string;
   poster_url?: string;
