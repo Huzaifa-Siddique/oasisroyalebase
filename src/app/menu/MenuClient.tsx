@@ -9,6 +9,7 @@ import { arSingleton } from "@/lib/ar-singleton";
 import { cn } from "@/lib/utils";
 import { Heart } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { useLanguage } from "@/lib/language-context";
 
 export default function MenuClient() {
   const [dishes, setDishes] = useState<Dish[]>([]);
@@ -23,20 +24,22 @@ export default function MenuClient() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
 
+  const { t, dir } = useLanguage();
+
   const fetchDishes = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       const res = await fetch("/api/dishes", { headers: { ...authHeaders() } });
-      if (!res.ok) throw new Error("Failed to fetch dishes");
+      if (!res.ok) throw new Error(t("menu.error"));
       const data = await res.json();
       setDishes(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      setError(err instanceof Error ? err.message : t("menu.error"));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     fetchDishes();
@@ -172,13 +175,13 @@ export default function MenuClient() {
         <div className="relative rounded-3xl overflow-hidden mb-16 bg-gradient-to-b from-[#0a0a0a] to-transparent border border-white/5 p-10 md:p-16 text-center flex flex-col items-center justify-center">
           <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-transparent opacity-50 pointer-events-none"></div>
           <span className="text-gold text-xs font-heading tracking-[0.3em] uppercase mb-4 relative z-10">
-            The Collection
+            {t("menu.badge")}
           </span>
           <h1 className="font-heading text-5xl md:text-7xl text-foreground mt-2 relative z-10">
-            Culinary <span className="text-gold italic font-light">Masterpieces</span>
+            {t("menu.title1")} <span className="text-gold italic font-light">{t("menu.title2")}</span>
           </h1>
           <p className="text-foreground/60 mt-6 max-w-2xl mx-auto font-sans font-light text-lg relative z-10 leading-relaxed">
-            Explore our carefully curated selection of dishes. Tap any masterpiece to view it in stunning 3D and project it onto your table.
+            {t("menu.desc")}
           </p>
         </div>
 
@@ -192,13 +195,13 @@ export default function MenuClient() {
 
         {error && (
           <div className="text-center text-red-400 py-12">
-            <p className="text-xl">Something went wrong</p>
+            <p className="text-xl">{t("menu.error")}</p>
             <p className="text-foreground/50 mt-2">{error}</p>
             <button
               onClick={handleRetry}
               className="mt-4 px-6 py-2 rounded-xl bg-gold/20 text-gold text-sm font-medium hover:bg-gold/30 transition-all"
             >
-              Retry
+              {t("menu.retry")}
             </button>
           </div>
         )}
@@ -224,7 +227,7 @@ export default function MenuClient() {
                     )}
                   >
                     <Heart className={cn("w-3.5 h-3.5", showFavoritesOnly ? "fill-red-400 text-red-400" : "text-foreground/50")} />
-                    Favorites ({favorites.length})
+                    {t("menu.fav.btn")} ({favorites.length})
                   </button>
                 )}
                 {categories.map((cat) => (
@@ -255,7 +258,7 @@ export default function MenuClient() {
                     <h2 className="font-heading text-3xl md:text-4xl text-foreground">
                       {category}
                     </h2>
-                    <div className="h-[1px] flex-1 bg-gradient-to-r from-gold/30 to-transparent"></div>
+                    <div className={cn("h-[1px] flex-1 bg-gradient-to-r from-gold/30 to-transparent", dir === "rtl" && "bg-gradient-to-l")}></div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
                     {groupedDishes[category].map((dish) => (
@@ -277,11 +280,11 @@ export default function MenuClient() {
         {!loading && !error && categories.length === 0 && (
           <div className="text-center text-foreground/50 py-12">
             <p className="text-xl">
-              {showFavoritesOnly ? "No favorite dishes yet" : "No dishes available"}
+              {showFavoritesOnly ? t("menu.empty.fav") : t("menu.empty.all")}
             </p>
             {showFavoritesOnly && (
               <p className="text-xs text-foreground/35 mt-2">
-                Tap the heart icon on any dish to add it to your favorites list.
+                {t("menu.empty.hint")}
               </p>
             )}
           </div>

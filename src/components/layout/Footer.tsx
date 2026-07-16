@@ -1,7 +1,16 @@
+"use client";
+
 import Link from "next/link";
-import { NAV_LINKS } from "@/lib/constants";
+import { useLanguage } from "@/lib/language-context";
 
 export function Footer() {
+  const { t } = useLanguage();
+  
+  const NAV_LINKS = [
+    { href: "/", label: t("nav.home") },
+    { href: "/menu", label: t("nav.menu") },
+  ];
+
   return (
     <footer className="border-t border-border">
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-16">
@@ -14,12 +23,12 @@ export function Footer() {
               <span className="font-heading text-lg tracking-widest">OASIS ROYALE</span>
             </Link>
             <p className="text-muted max-w-md leading-relaxed">
-              Digital menu &amp; ordering system for upscale restaurants. View dishes in AR, order from your phone, and experience dining reimagined.
+              {t("footer.desc")}
             </p>
           </div>
 
           <div>
-            <h3 className="font-heading text-xs tracking-[0.2em] uppercase text-gold mb-6">Navigate</h3>
+            <h3 className="font-heading text-xs tracking-[0.2em] uppercase text-gold mb-6">{t("footer.nav")}</h3>
             <ul className="space-y-3">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
@@ -35,18 +44,18 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-heading text-xs tracking-[0.2em] uppercase text-gold mb-6">Access</h3>
+            <h3 className="font-heading text-xs tracking-[0.2em] uppercase text-gold mb-6">{t("footer.access")}</h3>
             <ul className="space-y-3">
               <li>
                 <Link href="/profile" className="text-muted hover:text-foreground transition-colors text-sm">
-                  Sign In
+                  {t("nav.signin")}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-heading text-xs tracking-[0.2em] uppercase text-gold mb-6">Contact</h3>
+            <h3 className="font-heading text-xs tracking-[0.2em] uppercase text-gold mb-6">{t("footer.contact")}</h3>
             <ul className="space-y-3 text-sm text-muted">
               <li>Beverly Hills, California, USA</li>
               <li>
@@ -59,10 +68,10 @@ export function Footer() {
         </div>
 
         <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-muted text-xs">&copy; {new Date().getFullYear()} Oasis Royale. All rights reserved.</p>
+          <p className="text-muted text-xs">&copy; {new Date().getFullYear()} Oasis Royale. {t("footer.rights")}</p>
           <div className="flex gap-6 text-xs text-muted">
-            <Link href="/" className="hover:text-foreground transition-colors">Privacy Policy</Link>
-            <Link href="/" className="hover:text-foreground transition-colors">Terms of Service</Link>
+            <Link href="/" className="hover:text-foreground transition-colors">{t("footer.privacy")}</Link>
+            <Link href="/" className="hover:text-foreground transition-colors">{t("footer.terms")}</Link>
           </div>
         </div>
       </div>

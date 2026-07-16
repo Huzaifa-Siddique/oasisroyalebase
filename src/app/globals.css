@@ -34,6 +34,14 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), Arial, Helvetica, sans-serif;
+}
+
+html[dir="rtl"] .font-heading {
+  font-family: var(--font-arabic), "Times New Roman", serif;
+}
+
 @supports (min-height: 100dvh) {
   .min-h-screen {
     min-height: 100dvh;

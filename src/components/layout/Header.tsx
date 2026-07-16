@@ -5,15 +5,13 @@ import { Menu, X, User } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/menu", label: "Menu" },
-];
+import { useLanguage } from "@/lib/language-context";
+import LanguageToggle from "@/components/ui/LanguageToggle";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const { role, profile, signOut } = useAuth();
+  const { t, dir } = useLanguage();
   
   const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
@@ -34,6 +32,11 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navLinks = [
+    { href: "/", label: t("nav.home") },
+    { href: "/menu", label: t("nav.menu") },
+  ];
+
   return (
     <header
       className={cn(
@@ -44,7 +47,7 @@ export default function Header() {
       )}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between h-16 px-6">
-        <Link href="/" className="font-heading text-xl text-gold tracking-wider">
+        <Link href="/" className="font-heading text-xl text-gold tracking-wider shrink-0">
           OASIS ROYALE
         </Link>
         <nav className="hidden md:flex items-center gap-8">
@@ -62,29 +65,43 @@ export default function Header() {
               href="/admin"
               className="text-sm text-gold hover:text-gold/80 transition-colors font-semibold"
             >
-              Admin Panel
+              {t("nav.admin")}
             </Link>
           )}
-          <Link href="/profile" className="text-foreground/50 hover:text-gold transition-colors">
+          <LanguageToggle />
+          <Link href="/profile" className="text-foreground/50 hover:text-gold transition-colors" title={t("nav.profile")}>
             <User className="w-4 h-4" />
           </Link>
           {profile && (
             <button
               onClick={signOut}
-              className="text-xs text-foreground/40 hover:text-gold transition-colors"
+              className="text-xs text-foreground/40 hover:text-gold transition-colors uppercase tracking-widest"
             >
-              Logout
+              {t("nav.logout")}
             </button>
           )}
         </nav>
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden text-foreground p-2"
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            onClick={() => setOpen(!open)}
+            className="text-foreground p-2"
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
+
+      {/* Floating Language Toggle Below Header on Mobile */}
+      <div 
+        className={cn(
+          "md:hidden absolute -bottom-14 right-2 transition-all duration-300",
+          open ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"
+        )}
+      >
+        <LanguageToggle className="shadow-lg backdrop-blur-xl bg-[#0a0a0a]/80" />
+      </div>
+
       {open && (
         <div className="md:hidden glassmorphism border-t border-white/5 px-6 py-4 space-y-3">
           {navLinks.map((link) => (
@@ -103,7 +120,7 @@ export default function Header() {
               onClick={() => setOpen(false)}
               className="block text-gold hover:text-gold/85 transition-colors font-semibold py-1.5"
             >
-              Admin Panel
+              {t("nav.admin")}
             </Link>
           )}
           <Link
@@ -111,14 +128,14 @@ export default function Header() {
             onClick={() => setOpen(false)}
             className="block text-foreground/70 hover:text-gold transition-colors"
           >
-            Profile
+            {t("nav.profile")}
           </Link>
           {profile && (
             <button
               onClick={() => { signOut(); setOpen(false); }}
-              className="block text-foreground/40 hover:text-gold transition-colors text-sm text-left w-full"
+              className={cn("block text-foreground/40 hover:text-gold transition-colors text-sm w-full", dir === "rtl" ? "text-right" : "text-left")}
             >
-              Logout
+              {t("nav.logout")}
             </button>
           )}
           {!profile && (
@@ -127,7 +144,7 @@ export default function Header() {
               onClick={() => setOpen(false)}
               className="block text-foreground/40 hover:text-gold transition-colors text-sm"
             >
-              Sign In
+              {t("nav.signin")}
             </Link>
           )}
         </div>

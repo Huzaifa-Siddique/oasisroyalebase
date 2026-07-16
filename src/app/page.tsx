@@ -8,31 +8,36 @@ import Link from "next/link";
 import { Smartphone, ChefHat, ScanLine, Sparkles, ArrowRight } from "lucide-react";
 import { authHeaders } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
-
-const bentoSteps = [
-  {
-    icon: ScanLine,
-    title: "Explore",
-    desc: "Browse our hand-crafted digital menu to discover your next favorite dish.",
-    span: "col-span-1 md:col-span-1 row-span-1",
-  },
-  {
-    icon: Sparkles,
-    title: "Interact",
-    desc: "Tap any dish to load its 3D model. Rotate and zoom to see every delicious detail.",
-    span: "col-span-1 md:col-span-1 row-span-1",
-  },
-  {
-    icon: Smartphone,
-    title: "Visualize",
-    desc: "Project the dish directly onto your table using AR to see the exact portion size.",
-    span: "col-span-1 md:col-span-1 row-span-1",
-  },
-];
+import { useLanguage } from "@/lib/language-context";
 
 export default function HomePage() {
   const [dishes, setDishes] = useState<Dish[]>([]);
   const [loading, setLoading] = useState(true);
+  const { t, dir } = useLanguage();
+
+  const bentoSteps = [
+    {
+      icon: ScanLine,
+      title: t("bento.step1.title"),
+      desc: t("bento.step1.desc"),
+      span: "col-span-1 md:col-span-1 row-span-1",
+      num: t("bento.step1.num"),
+    },
+    {
+      icon: Sparkles,
+      title: t("bento.step2.title"),
+      desc: t("bento.step2.desc"),
+      span: "col-span-1 md:col-span-1 row-span-1",
+      num: t("bento.step2.num"),
+    },
+    {
+      icon: Smartphone,
+      title: t("bento.step3.title"),
+      desc: t("bento.step3.desc"),
+      span: "col-span-1 md:col-span-1 row-span-1",
+      num: t("bento.step3.num"),
+    },
+  ];
 
   useEffect(() => {
     fetch("/api/dishes", { headers: { ...authHeaders() } })
@@ -63,19 +68,19 @@ export default function HomePage() {
         <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-start text-left animate-fade-up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-sans tracking-[0.2em] uppercase mb-6 backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5" />
-            The Future of Dining
+            {t("hero.badge")}
           </div>
           <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl text-foreground leading-[1.1] mb-6 max-w-4xl drop-shadow-2xl">
-            Elevating <br />
-            <span className="text-gold italic font-light">Culinary Art.</span>
+            {t("hero.title1")} <br />
+            <span className="text-gold italic font-light">{t("hero.title2")}</span>
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 font-sans font-light max-w-xl mb-10 leading-relaxed">
-            See exactly what you're ordering in stunning 3D. A new dimension of fine dining, right on your table.
+            {t("hero.desc")}
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
             <Link href="/menu" className="w-full sm:w-auto">
               <Button variant="primary" size="lg" className="w-full sm:w-auto shimmer-button rounded-full px-10 py-7 text-sm tracking-wider uppercase font-semibold">
-                Explore The Menu
+                {t("hero.cta")}
               </Button>
             </Link>
           </div>
@@ -95,22 +100,22 @@ export default function HomePage() {
           </div>
           <div className="order-1 lg:order-2 space-y-8 animate-fade-up">
             <h2 className="font-heading text-4xl md:text-6xl text-foreground leading-tight">
-              A feast for <br />
-              <span className="text-terracotta italic font-light">the eyes.</span>
+              {t("phil.title1")} <br />
+              <span className="text-terracotta italic font-light">{t("phil.title2")}</span>
             </h2>
             <p className="text-foreground/60 font-sans text-lg md:text-xl font-light leading-relaxed">
-              Great food is meant to be seen. Before you even place your order, explore our dishes in interactive 3D and project them onto your table to see exactly what you'll be served.
+              {t("phil.desc")}
             </p>
             <div className="pt-4 border-t border-white/10">
               <div className="flex items-center gap-6">
                 <div>
-                  <span className="block text-gold font-heading text-3xl">100%</span>
-                  <span className="text-xs uppercase tracking-widest text-foreground/40 font-sans">Visual Clarity</span>
+                  <span className="block text-gold font-heading text-3xl">{t("phil.stat1.val")}</span>
+                  <span className="text-xs uppercase tracking-widest text-foreground/40 font-sans">{t("phil.stat1.label")}</span>
                 </div>
                 <div className="w-px h-12 bg-white/10" />
                 <div>
-                  <span className="block text-gold font-heading text-3xl">Zero</span>
-                  <span className="text-xs uppercase tracking-widest text-foreground/40 font-sans">App Downloads</span>
+                  <span className="block text-gold font-heading text-3xl">{t("phil.stat2.val")}</span>
+                  <span className="text-xs uppercase tracking-widest text-foreground/40 font-sans">{t("phil.stat2.label")}</span>
                 </div>
               </div>
             </div>
@@ -122,22 +127,22 @@ export default function HomePage() {
       <section className="py-24 bg-gradient-to-b from-transparent to-black/40 overflow-hidden relative">
         <div className="max-w-7xl mx-auto px-6 mb-12 flex items-end justify-between gap-4">
           <div>
-            <h2 className="font-heading text-3xl md:text-5xl text-foreground">Signature <span className="text-gold italic font-light">Dishes</span></h2>
-            <p className="text-foreground/50 mt-4 font-sans font-light">Swipe to preview our most beloved creations.</p>
+            <h2 className="font-heading text-3xl md:text-5xl text-foreground">{t("feat.title1")} <span className="text-gold italic font-light">{t("feat.title2")}</span></h2>
+            <p className="text-foreground/50 mt-4 font-sans font-light">{t("feat.desc")}</p>
           </div>
           <Link href="/menu" className="hidden md:flex items-center gap-2 text-gold hover:text-white transition-colors uppercase tracking-widest text-xs font-semibold">
-            View All <ArrowRight className="w-4 h-4" />
+            {t("feat.viewall")} <ArrowRight className={cn("w-4 h-4", dir === "rtl" && "rotate-180")} />
           </Link>
         </div>
 
-        <div className="pl-6 md:pl-[max(1.5rem,calc((100vw-80rem)/2))] pb-12 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
-          <div className="flex gap-6 w-max pr-6">
+        <div className={cn("pb-12 overflow-x-auto snap-x snap-mandatory scrollbar-hide", dir === "rtl" ? "pr-6 md:pr-[max(1.5rem,calc((100vw-80rem)/2))]" : "pl-6 md:pl-[max(1.5rem,calc((100vw-80rem)/2))]")}>
+          <div className={cn("flex gap-6 w-max", dir === "rtl" ? "pl-6" : "pr-6")}>
             {loading ? (
               [1, 2, 3].map((i) => (
                 <div key={i} className="w-[300px] md:w-[400px] aspect-[4/5] glassmorphism rounded-3xl animate-pulse shrink-0 snap-center" />
               ))
             ) : featuredDishes.length === 0 ? (
-              <p className="text-foreground/40 font-sans pl-4">No dishes featured currently.</p>
+              <p className="text-foreground/40 font-sans px-4">{t("feat.empty")}</p>
             ) : (
               featuredDishes.map((dish) => (
                 <div key={dish.id} className="w-[300px] md:w-[400px] shrink-0 snap-center transition-transform hover:scale-[1.02] duration-500">
@@ -150,9 +155,9 @@ export default function HomePage() {
             <div className="w-[150px] md:w-[200px] shrink-0 snap-center flex items-center justify-center">
               <Link href="/menu" className="flex flex-col items-center gap-4 text-foreground/40 hover:text-gold transition-colors group">
                 <div className="w-16 h-16 rounded-full border border-current flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <ArrowRight className="w-6 h-6" />
+                  <ArrowRight className={cn("w-6 h-6", dir === "rtl" && "rotate-180")} />
                 </div>
-                <span className="text-xs uppercase tracking-widest font-sans font-semibold">Explore All</span>
+                <span className="text-xs uppercase tracking-widest font-sans font-semibold">{t("feat.exploreall")}</span>
               </Link>
             </div>
           </div>
@@ -163,9 +168,9 @@ export default function HomePage() {
       <section className="py-24 md:py-40 px-6 max-w-7xl mx-auto relative">
         <div className="text-center mb-16">
           <h2 className="font-heading text-3xl md:text-5xl text-foreground mb-4">
-            How to <span className="text-terracotta italic font-light">Experience</span> It
+            {t("bento.title1")} <span className="text-terracotta italic font-light">{t("bento.title2")}</span>
           </h2>
-          <p className="text-foreground/50 max-w-lg mx-auto font-sans font-light">A seamless digital journey from exploring the menu to projecting it on your table.</p>
+          <p className="text-foreground/50 max-w-lg mx-auto font-sans font-light">{t("bento.desc")}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-fr">
@@ -182,7 +187,7 @@ export default function HomePage() {
               </div>
               <div>
                 <span className="text-[10px] text-terracotta font-sans font-bold tracking-widest uppercase mb-3 block">
-                  Step 0{i + 1}
+                  {step.num}
                 </span>
                 <h3 className="font-heading text-2xl text-foreground mb-3">{step.title}</h3>
                 <p className="text-foreground/60 font-sans font-light leading-relaxed">{step.desc}</p>

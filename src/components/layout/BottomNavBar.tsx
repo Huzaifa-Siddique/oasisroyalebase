@@ -5,23 +5,25 @@ import Link from "next/link";
 import { Home, ClipboardList, User, LayoutDashboard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
-
-const baseItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/menu", label: "Menu", icon: ClipboardList },
-  { href: "/profile", label: "Profile", icon: User },
-];
+import { useLanguage } from "@/lib/language-context";
 
 export default function BottomNavBar() {
   const pathname = usePathname();
   const { role } = useAuth();
+  const { t } = useLanguage();
+
+  const baseItems = [
+    { href: "/", label: t("nav.home"), icon: Home },
+    { href: "/menu", label: t("nav.menu"), icon: ClipboardList },
+    { href: "/profile", label: t("nav.profile"), icon: User },
+  ];
 
   const navItems =
     role === "admin" || role === "staff"
       ? [
           baseItems[0],
           baseItems[1],
-          { href: "/admin", label: "Admin", icon: LayoutDashboard },
+          { href: "/admin", label: t("nav.admin"), icon: LayoutDashboard },
           baseItems[2],
         ]
       : baseItems;
@@ -46,7 +48,7 @@ export default function BottomNavBar() {
               <div className="relative flex items-center justify-center">
                 <item.icon className={cn("w-4.5 h-4.5 xs:w-5 xs:h-5 transition-transform", active && "stroke-[2.5px]")} />
               </div>
-              <span className="text-[8px] xs:text-[9px] sm:text-[10px] font-heading tracking-wider uppercase scale-[0.9] sm:scale-100 sm:tracking-widest">
+              <span className="text-[8px] xs:text-[9px] sm:text-[10px] font-heading tracking-wider uppercase scale-[0.9] sm:scale-100 sm:tracking-widest whitespace-nowrap overflow-hidden text-ellipsis w-full text-center">
                 {item.label}
               </span>
             </Link>
