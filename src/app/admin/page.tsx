@@ -106,10 +106,10 @@ function AdminDashboardContent() {
       poster_url: dish.poster_url || "",
       ios_src: dish.ios_src || "",
       is_available: dish.is_available ?? true,
-      allergens_en: dish.metadata?.allergens_en || "",
-      allergens_ar: dish.metadata?.allergens_ar || "",
-      prep_time_en: dish.metadata?.prep_time_en || "",
-      prep_time_ar: dish.metadata?.prep_time_ar || "",
+      allergens_en: (dish.metadata as any)?.allergens_en || "",
+      allergens_ar: (dish.metadata as any)?.allergens_ar || "",
+      prep_time_en: (dish.metadata as any)?.prep_time_en || "",
+      prep_time_ar: (dish.metadata as any)?.prep_time_ar || "",
     });
     setIsDishModalOpen(true);
   };
@@ -126,7 +126,7 @@ function AdminDashboardContent() {
       ...restForm,
       price: Number(restForm.price),
       metadata: {
-        ...(editingDish?.metadata || {}),
+        ...(editingDish?.metadata as any || {}),
         allergens_en,
         allergens_ar,
         prep_time_en,

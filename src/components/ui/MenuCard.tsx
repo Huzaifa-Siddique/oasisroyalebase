@@ -145,8 +145,8 @@ function MenuCard({
   const displayDescription = dir === "rtl" && dish.description_ar ? dish.description_ar : dish.description;
   const displayCategory = dir === "rtl" && dish.category_ar ? dish.category_ar : dish.category;
   
-  const displayAllergens = dir === "rtl" && dish.metadata?.allergens_ar ? dish.metadata.allergens_ar : (dish.metadata?.allergens_en || "");
-  const displayPrepTime = dir === "rtl" && dish.metadata?.prep_time_ar ? dish.metadata.prep_time_ar : (dish.metadata?.prep_time_en || "");
+  const displayAllergens = (dir === "rtl" && (dish.metadata as any)?.allergens_ar ? (dish.metadata as any).allergens_ar : ((dish.metadata as any)?.allergens_en || "")) as string;
+  const displayPrepTime = (dir === "rtl" && (dish.metadata as any)?.prep_time_ar ? (dish.metadata as any).prep_time_ar : ((dish.metadata as any)?.prep_time_en || "")) as string;
 
   return (
     <div
