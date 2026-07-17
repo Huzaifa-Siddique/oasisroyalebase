@@ -178,7 +178,7 @@ export default function MenuClient() {
   return (
     <main className="min-h-screen pb-32 pt-28 sm:pt-32">
       <div className="max-w-7xl mx-auto px-6 py-6 sm:py-12">
-        <div className="relative rounded-3xl overflow-hidden mb-16 bg-gradient-to-b from-[#0a0a0a] to-transparent border border-white/5 p-10 md:p-16 text-center flex flex-col items-center justify-center">
+        <div className="relative rounded-3xl overflow-hidden mb-16 bg-gradient-to-b from-[#0a0a0a] to-transparent border border-surface-border p-10 md:p-16 text-center flex flex-col items-center justify-center">
           <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-transparent opacity-50 pointer-events-none"></div>
           <span className="text-gold text-xs font-heading tracking-[0.3em] uppercase mb-4 relative z-10">
             {t("menu.badge")}
@@ -218,7 +218,7 @@ export default function MenuClient() {
               ref={categoryBarRef}
               className="sticky top-20 sm:top-24 z-30 mb-12 flex justify-center w-full pointer-events-none"
             >
-              <div className="flex gap-2 items-center bg-[#0a0a0a]/70 backdrop-blur-2xl border border-white/10 p-2 rounded-full overflow-x-auto scrollbar-hide shadow-2xl pointer-events-auto max-w-full">
+              <div className="flex gap-2 items-center bg-surface/70 backdrop-blur-2xl border border-surface-border p-2 rounded-full overflow-x-auto scrollbar-hide shadow-2xl pointer-events-auto max-w-full">
                 {user && (
                   <button
                     onClick={() => {
@@ -229,7 +229,7 @@ export default function MenuClient() {
                       "shrink-0 px-4 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer",
                       showFavoritesOnly
                         ? "bg-red-500/20 text-red-400 border border-red-500/30"
-                        : "bg-white/5 text-foreground/50 border border-white/5 hover:bg-white/10"
+                        : "bg-surface-elevated text-foreground/50 border border-surface-border hover:bg-surface-elevated"
                     )}
                   >
                     <Heart className={cn("w-3.5 h-3.5", showFavoritesOnly ? "fill-red-400 text-red-400" : "text-foreground/50")} />
@@ -243,7 +243,7 @@ export default function MenuClient() {
                     className={`shrink-0 px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                       activeCategory === cat
                         ? "bg-gold/20 text-gold border border-gold/30"
-                        : "bg-white/5 text-foreground/50 border border-white/5 hover:bg-white/10"
+                        : "bg-surface-elevated text-foreground/50 border border-surface-border hover:bg-surface-elevated"
                     }`}
                   >
                     {getCategoryLabel(cat)}

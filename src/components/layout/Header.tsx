@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
 import LanguageToggle from "@/components/ui/LanguageToggle";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -42,7 +43,7 @@ export default function Header() {
       className={cn(
         "fixed top-4 left-4 right-4 mx-auto max-w-5xl z-50 transition-all duration-300 transform",
         visible ? "translate-y-0" : "-translate-y-28",
-        "glassmorphism border border-white/10 shadow-lg px-4",
+        "glassmorphism border border-surface-border shadow-lg px-4",
         open ? "rounded-[24px]" : "rounded-full"
       )}
     >
@@ -68,7 +69,10 @@ export default function Header() {
               {t("nav.admin")}
             </Link>
           )}
-          <LanguageToggle />
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <LanguageToggle />
+          </div>
           <Link href="/profile" className="text-foreground/50 hover:text-gold transition-colors" title={t("nav.profile")}>
             <User className="w-4 h-4" />
           </Link>
@@ -92,7 +96,6 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Floating Language Toggle Below Header on Mobile */}
       <div 
         className={cn(
           "md:hidden absolute -bottom-14 right-2 transition-all duration-300",
@@ -100,11 +103,11 @@ export default function Header() {
           !visible && "opacity-0 pointer-events-none translate-y-[-20px]"
         )}
       >
-        <LanguageToggle className="shadow-lg backdrop-blur-xl bg-[#0a0a0a]/80" />
+        <LanguageToggle className="shadow-lg backdrop-blur-xl bg-surface-elevated/80 border-surface-border" />
       </div>
 
       {open && (
-        <div className="md:hidden glassmorphism border-t border-white/5 px-6 py-4 space-y-3">
+        <div className="md:hidden glassmorphism border-t border-surface-border px-6 py-4 space-y-3">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -124,6 +127,10 @@ export default function Header() {
               {t("nav.admin")}
             </Link>
           )}
+          <div className="flex items-center gap-4 py-2 border-y border-surface-border my-2">
+            <ThemeToggle />
+            <LanguageToggle />
+          </div>
           <Link
             href="/profile"
             onClick={() => setOpen(false)}

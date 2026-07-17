@@ -35,10 +35,10 @@ export function Modal({ open, onClose, children, title, className }: ModalProps)
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-0 bg-surface/70 backdrop-blur-sm" onClick={onClose} />
       <div
         className={cn(
-          "relative w-full max-w-lg rounded-2xl bg-[#0A0A0A] border border-white/10 p-6 shadow-2xl",
+          "relative w-full max-w-lg rounded-2xl bg-surface border border-surface-border p-6 shadow-2xl",
           "animate-in fade-in zoom-in-95 duration-200",
           "max-h-[90vh] overflow-y-auto",
           className,
@@ -48,7 +48,7 @@ export function Modal({ open, onClose, children, title, className }: ModalProps)
           {title && <h2 className="text-lg font-heading text-foreground">{title}</h2>}
           <button
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-white/5 transition-colors ml-auto"
+            className="p-1 rounded-lg hover:bg-surface-elevated transition-colors ml-auto"
           >
             <X className="w-5 h-5 text-foreground/60" />
           </button>

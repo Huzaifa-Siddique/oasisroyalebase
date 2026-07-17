@@ -160,7 +160,7 @@ function MenuCard({
       )}
     >
       {/* 3D / Image Viewport Container */}
-      <div className="aspect-[4/3] relative overflow-hidden bg-black/40">
+      <div className="aspect-[4/3] relative overflow-hidden bg-surface/40">
         {/* Favorite Button */}
         {onToggleFavorite && (
           <button
@@ -169,9 +169,9 @@ function MenuCard({
               onToggleFavorite(dish.id);
             }}
             className="absolute top-3 left-3 z-45 p-2 rounded-full 
-                       bg-black/60 border border-white/10 text-foreground/70 
+                       bg-surface/60 border border-surface-border text-foreground/70 
                        backdrop-blur-md transition-all duration-200 
-                       hover:text-red-400 hover:bg-black/80 hover:border-red-400/30
+                       hover:text-red-400 hover:bg-surface/80 hover:border-red-400/30
                        active:scale-90"
             aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
           >
@@ -185,7 +185,7 @@ function MenuCard({
         )}
         {/* Shimmer/Overlay for Loading State */}
         {isLoading && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 z-20 gap-3">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-surface/60 z-20 gap-3">
             <div className="w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
             <span className="text-gold text-xs font-heading tracking-widest uppercase animate-pulse">
               Loading 3D Model...
@@ -195,7 +195,7 @@ function MenuCard({
 
         {/* Error overlay */}
         {arState === "error" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/80 z-20 p-4 gap-2 text-center">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-surface/80 z-20 p-4 gap-2 text-center">
             <AlertCircle className="w-8 h-8 text-red-400" />
             <span className="text-red-400 text-xs font-semibold">3D Preview Unstable</span>
             <button
@@ -230,7 +230,7 @@ function MenuCard({
               arSingleton.detach();
             }}
             className="absolute top-3 right-3 z-40 px-3 py-1.5 rounded-full 
-                       bg-black/80 border border-gold/30 text-gold text-[10px] 
+                       bg-surface/80 border border-gold/30 text-gold text-[10px] 
                        font-heading tracking-widest uppercase backdrop-blur-md
                        transition-all duration-200 hover:bg-gold hover:text-background active:scale-95"
             aria-label="Close 3D interaction mode"
@@ -247,9 +247,9 @@ function MenuCard({
               start3DInteraction();
             }}
             className="absolute inset-0 z-20 flex flex-col items-center justify-center 
-                       bg-black/30 hover:bg-black/50 transition-all duration-300 group/mask"
+                       bg-surface/30 hover:bg-surface/50 transition-all duration-300 group/mask"
           >
-            <div className="px-4 py-2 rounded-xl bg-black/80 border border-gold/20 text-gold text-xs
+            <div className="px-4 py-2 rounded-xl bg-surface/80 border border-gold/20 text-gold text-xs
                             font-heading tracking-widest uppercase backdrop-blur-md shadow-lg
                             flex items-center gap-2 transition-all duration-300 group-hover/mask:scale-105 group-hover/mask:border-gold/50">
               <svg className="w-3.5 h-3.5 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -291,7 +291,7 @@ function MenuCard({
       {/* Details & Action Section */}
       <div 
         onClick={() => setIsDetailsOpen(true)}
-        className="p-4 flex flex-col flex-1 justify-between gap-4 bg-[#080808]/90 hover:bg-white/[0.02] transition-colors"
+        className="p-4 flex flex-col flex-1 justify-between gap-4 bg-background/90 hover:bg-surface-elevated transition-colors"
       >
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
@@ -311,9 +311,9 @@ function MenuCard({
               setIsDetailsOpen(true);
             }}
             className={cn(
-              "flex-1 min-h-[44px] rounded-xl bg-white/5 text-foreground/80 text-xs font-heading tracking-wider uppercase border border-white/10",
+              "flex-1 min-h-[44px] rounded-xl bg-surface-elevated text-foreground/80 text-xs font-heading tracking-wider uppercase border border-surface-border",
               "flex items-center justify-center transition-all duration-200 active:scale-[0.97]",
-              "hover:bg-white/10 hover:text-foreground"
+              "hover:bg-surface-elevated hover:text-foreground"
             )}
           >
             {t("menu.details") || "Details"}
@@ -350,7 +350,7 @@ function MenuCard({
       {/* Dish Details Dialog Modal */}
       {isDetailsOpen && typeof window !== "undefined" && createPortal(
         <div 
-          className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-all animate-fade-in"
+          className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-surface/85 backdrop-blur-md transition-all animate-fade-in"
           onClick={(e) => {
             e.stopPropagation();
             setIsDetailsOpen(false);
@@ -363,19 +363,19 @@ function MenuCard({
             {/* Close Button */}
             <button 
               onClick={() => setIsDetailsOpen(false)}
-              className="absolute top-4 right-4 z-50 p-2 rounded-full bg-black/60 border border-white/10 text-foreground/70 hover:text-gold transition-colors"
+              className="absolute top-4 right-4 z-50 p-2 rounded-full bg-surface/60 border border-surface-border text-foreground/70 hover:text-gold transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Image/3D Area */}
-            <div className="w-full aspect-[16/10] relative bg-black/40 border-b border-white/5 shrink-0">
+            <div className="w-full aspect-[16/10] relative bg-surface/40 border-b border-surface-border shrink-0">
               {showImage ? (
                 <img src={finalImageUrl} alt={dish.name} className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-5xl">🍽️</div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent pointer-events-none" />
             </div>
 
             {/* Content Area */}
@@ -398,7 +398,7 @@ function MenuCard({
 
                 {/* Info Grid */}
                 {(displayAllergens || displayPrepTime) && (
-                  <div className="grid grid-cols-2 gap-4 border-t border-white/5 pt-4">
+                  <div className="grid grid-cols-2 gap-4 border-t border-surface-border pt-4">
                     {displayAllergens && (
                       <div>
                         <span className="text-[10px] text-foreground/40 block font-heading uppercase tracking-widest">{t("menu.allergens") || "Allergens"}</span>
@@ -415,7 +415,7 @@ function MenuCard({
                 )}
               </div>
 
-              <div className="space-y-3 pt-4 border-t border-white/5">
+              <div className="space-y-3 pt-4 border-t border-surface-border">
                 {hasModel && arSupported && (
                   <button
                     onClick={async () => {
@@ -432,7 +432,7 @@ function MenuCard({
                 )}
                 <button
                   onClick={() => setIsDetailsOpen(false)}
-                  className="w-full min-h-[46px] rounded-xl bg-white/5 border border-white/10 text-foreground/80 hover:bg-white/10 hover:text-foreground text-xs font-heading tracking-wider uppercase flex items-center justify-center active:scale-95 transition-all"
+                  className="w-full min-h-[46px] rounded-xl bg-surface-elevated border border-surface-border text-foreground/80 hover:bg-surface-elevated hover:text-foreground text-xs font-heading tracking-wider uppercase flex items-center justify-center active:scale-95 transition-all"
                 >
                   Close Details
                 </button>

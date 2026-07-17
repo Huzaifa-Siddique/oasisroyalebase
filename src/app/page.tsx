@@ -53,7 +53,7 @@ export default function HomePage() {
   const featuredDishes = dishes.slice(0, 3);
 
   return (
-    <div className="bg-[#080808]">
+    <div className="bg-background">
       {/* 1. IMMERSIVE HERO SECTION */}
       <section className="relative min-h-[95vh] md:min-h-screen flex items-end justify-center px-6 pb-24 md:pb-32 overflow-hidden">
         {/* Background Image */}
@@ -62,8 +62,8 @@ export default function HomePage() {
           style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070")' }}
         />
         {/* Gradients to blend with dark background */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/70 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/80 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-[#080808]/70 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-transparent pointer-events-none" />
         
         <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-start text-left animate-fade-up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-sans tracking-[0.2em] uppercase mb-6 backdrop-blur-md">
@@ -106,13 +106,13 @@ export default function HomePage() {
             <p className="text-foreground/60 font-sans text-lg md:text-xl font-light leading-relaxed">
               {t("phil.desc")}
             </p>
-            <div className="pt-4 border-t border-white/10">
+            <div className="pt-4 border-t border-surface-border">
               <div className="flex items-center gap-6">
                 <div>
                   <span className="block text-gold font-heading text-3xl">{t("phil.stat1.val")}</span>
                   <span className="text-xs uppercase tracking-widest text-foreground/40 font-sans">{t("phil.stat1.label")}</span>
                 </div>
-                <div className="w-px h-12 bg-white/10" />
+                <div className="w-px h-12 bg-surface-elevated" />
                 <div>
                   <span className="block text-gold font-heading text-3xl">{t("phil.stat2.val")}</span>
                   <span className="text-xs uppercase tracking-widest text-foreground/40 font-sans">{t("phil.stat2.label")}</span>
@@ -124,7 +124,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. FEATURED MASTERPIECES (HORIZONTAL SCROLL) */}
-      <section className="py-24 bg-gradient-to-b from-transparent to-black/40 overflow-hidden relative">
+      <section className="py-24 bg-gradient-to-b from-transparent to-surface/40 overflow-hidden relative">
         <div className="max-w-7xl mx-auto px-6 mb-12 flex items-end justify-between gap-4">
           <div>
             <h2 className="font-heading text-3xl md:text-5xl text-foreground">{t("feat.title1")} <span className="text-gold italic font-light">{t("feat.title2")}</span></h2>

@@ -45,7 +45,7 @@ export function Hero() {
 
       {/* Bottom */}
       <div className="z-20 mt-10">
-        <Link href="/menu" className="px-10 py-4 border border-[#D4AF37]/50 text-[#D4AF37] font-sans font-light tracking-[0.2em] uppercase text-xs sm:text-sm rounded-full backdrop-blur-md bg-white/5 hover:bg-[#D4AF37]/10 hover:border-[#D4AF37] transition-all duration-300 inline-block">
+        <Link href="/menu" className="px-10 py-4 border border-[#D4AF37]/50 text-[#D4AF37] font-sans font-light tracking-[0.2em] uppercase text-xs sm:text-sm rounded-full backdrop-blur-md bg-surface-elevated hover:bg-[#D4AF37]/10 hover:border-[#D4AF37] transition-all duration-300 inline-block">
           Explore Menu
         </Link>
       </div>

@@ -32,7 +32,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           variant === "secondary" &&
             "bg-teal text-foreground hover:bg-teal-light hover:shadow-lg hover:shadow-teal/20",
           variant === "ghost" &&
-            "bg-transparent text-foreground border border-border hover:bg-white/5 hover:border-border-hover",
+            "bg-transparent text-foreground border border-border hover:bg-surface-elevated hover:border-border-hover",
           variant === "outline" &&
             "bg-transparent text-gold border border-gold/40 hover:bg-gold/10 hover:border-gold",
           size === "sm" && "px-4 py-2 text-xs gap-2",

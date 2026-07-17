@@ -7,7 +7,7 @@ export default function LanguageToggle({ className }: { className?: string }) {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div className={cn("flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1", className)}>
+    <div className={cn("flex items-center gap-1 bg-surface-elevated border border-surface-border rounded-full p-1", className)}>
       <button
         onClick={() => setLanguage("en")}
         className={cn(

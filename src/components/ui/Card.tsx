@@ -11,7 +11,7 @@ export function Card({ variant = "default", className, children, ...props }: Car
     <div
       className={cn(
         "rounded-xl p-5",
-        variant === "default" && "bg-[#0A0A0A] border border-white/5",
+        variant === "default" && "bg-surface border border-surface-border",
         variant === "elevated" && "glassmorphism",
         className,
       )}

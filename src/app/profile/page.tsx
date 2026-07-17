@@ -201,11 +201,11 @@ export default function ProfilePage() {
       case "ready":
         return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-green-400/10 text-green-400 border border-green-400/20">Ready for Pickup</span>;
       case "completed":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white/5 text-foreground/40 border border-white/10">Completed</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-surface-elevated text-foreground/40 border border-surface-border">Completed</span>;
       case "cancelled":
         return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-red-400/10 text-red-400 border border-red-400/20">Cancelled</span>;
       default:
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-white/5 text-foreground/50 border border-white/5">{status}</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-surface-elevated text-foreground/50 border border-surface-border">{status}</span>;
     }
   };
 
@@ -240,7 +240,7 @@ export default function ProfilePage() {
                   </span>
                 </div>
                 
-                <div className="border-t border-white/5 pt-4 flex flex-col gap-2">
+                <div className="border-t border-surface-border pt-4 flex flex-col gap-2">
 
                   <button
                     onClick={() => setActiveTab("favorites")}
@@ -248,7 +248,7 @@ export default function ProfilePage() {
                       "w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium transition-all text-left",
                       activeTab === "favorites" 
                         ? "bg-gold/20 text-gold border border-gold/30" 
-                        : "text-foreground/60 hover:bg-white/5 hover:text-foreground"
+                        : "text-foreground/60 hover:bg-surface-elevated hover:text-foreground"
                     )}
                   >
                     <Heart className="w-4 h-4" />
@@ -260,7 +260,7 @@ export default function ProfilePage() {
                       "w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium transition-all text-left",
                       activeTab === "settings" 
                         ? "bg-gold/20 text-gold border border-gold/30" 
-                        : "text-foreground/60 hover:bg-white/5 hover:text-foreground"
+                        : "text-foreground/60 hover:bg-surface-elevated hover:text-foreground"
                     )}
                   >
                     <Settings className="w-4 h-4" />
@@ -268,7 +268,7 @@ export default function ProfilePage() {
                   </button>
                 </div>
 
-                <div className="border-t border-white/5 pt-4">
+                <div className="border-t border-surface-border pt-4">
                   <button
                     onClick={signOut}
                     className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-medium transition-all border border-red-500/10 cursor-pointer"
@@ -287,7 +287,7 @@ export default function ProfilePage() {
               {/* TAB 2: MY FAVORITES */}
               {activeTab === "favorites" && (
                 <div className="space-y-6">
-                  <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                  <div className="flex items-center justify-between border-b border-surface-border pb-4">
                     <h1 className="font-heading text-xl md:text-2xl text-foreground">My Favorites</h1>
                     <span className="text-xs text-foreground/45 font-mono">{favorites.length} favorited</span>
                   </div>
@@ -313,10 +313,10 @@ export default function ProfilePage() {
                             <img
                               src={dish.image_url}
                               alt={dish.name}
-                              className="w-20 h-20 rounded-xl object-cover border border-white/10 bg-black"
+                              className="w-20 h-20 rounded-xl object-cover border border-surface-border bg-black"
                             />
                           ) : (
-                            <div className="w-20 h-20 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl">
+                            <div className="w-20 h-20 rounded-xl bg-surface-elevated border border-surface-border flex items-center justify-center text-2xl">
                               🍽️
                             </div>
                           )}
@@ -328,7 +328,7 @@ export default function ProfilePage() {
                             <div className="pt-2 flex gap-2">
                               <button
                                 onClick={() => router.push("/menu")}
-                                className="px-2 py-1 rounded bg-white/5 border border-white/5 text-foreground/60 font-heading text-[9px] tracking-wider uppercase hover:bg-white/10 hover:text-foreground transition-all cursor-pointer"
+                                className="px-2 py-1 rounded bg-surface-elevated border border-surface-border text-foreground/60 font-heading text-[9px] tracking-wider uppercase hover:bg-surface-elevated hover:text-foreground transition-all cursor-pointer"
                               >
                                 View Menu
                               </button>
@@ -344,13 +344,13 @@ export default function ProfilePage() {
               {/* TAB 3: ACCOUNT SETTINGS */}
               {activeTab === "settings" && (
                 <div className="space-y-6">
-                  <div className="border-b border-white/5 pb-4">
+                  <div className="border-b border-surface-border pb-4">
                     <h1 className="font-heading text-xl md:text-2xl text-foreground">Account Settings</h1>
                   </div>
 
                   <GlassCard className="p-6">
                     <form onSubmit={handleUpdateProfile} className="space-y-6">
-                      <h3 className="font-heading text-sm uppercase text-gold tracking-wider border-b border-white/5 pb-2">Profile Information</h3>
+                      <h3 className="font-heading text-sm uppercase text-gold tracking-wider border-b border-surface-border pb-2">Profile Information</h3>
                       
                       <Input
                         id="profile-email"
@@ -414,7 +414,7 @@ export default function ProfilePage() {
           </p>
         </div>
 
-        <div className="flex mb-6 border border-white/10 rounded-lg overflow-hidden">
+        <div className="flex mb-6 border border-surface-border rounded-lg overflow-hidden">
           <button
             onClick={() => setAuthTab("signin")}
             className={`flex-1 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
@@ -482,7 +482,7 @@ export default function ProfilePage() {
                     placeholder={authTab === "signup" ? "Create a password" : "Enter your password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-lg border border-white/10 bg-[#0A0A0A] pl-4 pr-10 py-2.5 text-sm text-foreground placeholder:text-foreground/45 focus:border-gold/50 focus:outline-none focus:ring-1 focus:ring-gold/30 transition-all"
+                    className="w-full rounded-lg border border-surface-border bg-surface pl-4 pr-10 py-2.5 text-sm text-foreground placeholder:text-foreground/45 focus:border-gold/50 focus:outline-none focus:ring-1 focus:ring-gold/30 transition-all"
                     required
                     minLength={6}
                   />

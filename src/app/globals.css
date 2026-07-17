@@ -1,16 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #080808;
-  --foreground: #F4F4F4;
+  --background: #FAFAFA;
+  --foreground: #121212;
   --color-gold: #D4AF37;
   --color-teal: #114B5F;
   --color-terracotta: #E3795E;
+  
+  --surface: #FFFFFF;
+  --surface-border: rgba(0, 0, 0, 0.08);
+  --surface-elevated: rgba(0, 0, 0, 0.04);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(0, 0, 0, 0.05);
+}
+
+.dark {
+  --background: #080808;
+  --foreground: #F4F4F4;
+  
+  --surface: #0A0A0A;
+  --surface-border: rgba(255, 255, 255, 0.1);
+  --surface-elevated: rgba(255, 255, 255, 0.05);
+  --glass-bg: rgba(10, 10, 10, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.05);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-surface-elevated: var(--surface-elevated);
   --color-gold: var(--color-gold);
   --color-teal: var(--color-teal);
   --color-terracotta: var(--color-terracotta);
@@ -54,10 +74,10 @@ html[dir="rtl"] .font-heading {
 }
 
 @utility glassmorphism {
-  background: rgba(10, 10, 10, 0.6);
+  background: var(--glass-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
 }
 
 @utility text-balance {

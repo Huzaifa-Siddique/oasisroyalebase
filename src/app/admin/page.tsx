@@ -225,7 +225,7 @@ function AdminDashboardContent() {
   return (
     <div className="flex min-h-screen bg-[#050505] pt-[88px]">
       {/* Sidebar Navigation */}
-      <aside className="hidden lg:flex flex-col w-64 border-r border-white/5 bg-[#080808] p-6 sticky top-[88px] h-[calc(100vh-88px)]">
+      <aside className="hidden lg:flex flex-col w-64 border-r border-surface-border bg-background p-6 sticky top-[88px] h-[calc(100vh-88px)]">
         <div className="mb-10">
           <span className="text-gold text-[10px] font-heading tracking-[0.3em] uppercase">Control Center</span>
         </div>
@@ -235,7 +235,7 @@ function AdminDashboardContent() {
             {t("admin.title")}
           </button>
         </nav>
-        <div className="pt-6 border-t border-white/5">
+        <div className="pt-6 border-t border-surface-border">
           <button className="flex items-center gap-3 w-full px-4 py-3 text-foreground/40 hover:text-red-400 hover:bg-red-400/10 rounded-xl text-sm font-medium transition-all">
             <AlertTriangle className="w-4 h-4" />
             Base Tier Admin
@@ -245,7 +245,7 @@ function AdminDashboardContent() {
 
       {/* Main Content */}
       <div className="flex-1 px-4 md:px-8 lg:px-12 py-8 space-y-8 overflow-y-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-white/5 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-surface-border pb-6">
           <SectionHeader
             tag="Administration"
             title={t("admin.title")}
@@ -257,22 +257,22 @@ function AdminDashboardContent() {
 
         {/* Dashboard Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-gold/20 transition-all bg-white/[0.01]">
+          <GlassCard className="p-6 flex flex-col gap-1 border-surface-border hover:border-gold/20 transition-all bg-surface">
             <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">{t("admin.stats.total")}</span>
             <span className="text-4xl font-heading text-foreground">{dishes.length}</span>
           </GlassCard>
-          <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-teal-400/20 transition-all bg-white/[0.01]">
+          <GlassCard className="p-6 flex flex-col gap-1 border-surface-border hover:border-teal-400/20 transition-all bg-surface">
             <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">{t("admin.stats.active")}</span>
             <span className="text-4xl font-heading text-teal-400">{activeCount}</span>
           </GlassCard>
-          <GlassCard className="p-6 flex flex-col gap-1 border-white/5 hover:border-gold/20 transition-all bg-white/[0.01]">
+          <GlassCard className="p-6 flex flex-col gap-1 border-surface-border hover:border-gold/20 transition-all bg-surface">
             <span className="text-foreground/40 text-[10px] font-heading uppercase tracking-widest">{t("admin.stats.cats")}</span>
             <span className="text-4xl font-heading text-gold">{categoriesCount}</span>
           </GlassCard>
         </div>
 
         {/* Toolbar */}
-        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between border-b border-white/10 pb-4">
+        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between border-b border-surface-border pb-4">
           <div className="relative w-full sm:max-w-xs">
             <Search className={cn("absolute top-2.5 h-4 w-4 text-foreground/35", dir === "rtl" ? "right-3" : "left-3")} />
             <input
@@ -280,7 +280,7 @@ function AdminDashboardContent() {
               placeholder={t("admin.search")}
               value={dishSearch}
               onChange={(e) => setDishSearch(e.target.value)}
-              className={cn("py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-foreground placeholder:text-foreground/30 focus:border-gold/40 focus:bg-white/[0.05] focus:outline-none w-full transition-all", dir === "rtl" ? "pr-9 pl-3" : "pl-9 pr-3")}
+              className={cn("py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-sm text-foreground placeholder:text-foreground/30 focus:border-gold/40 focus:bg-surface-elevated focus:outline-none w-full transition-all", dir === "rtl" ? "pr-9 pl-3" : "pl-9 pr-3")}
             />
           </div>
           <button
@@ -298,16 +298,16 @@ function AdminDashboardContent() {
         : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredDishes.map((dish) => (
-              <GlassCard key={dish.id} className={cn("flex flex-col hover:border-gold/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.05)] transition-all duration-300 relative overflow-hidden group bg-white/[0.01] p-0", !dish.is_available && "opacity-50 grayscale-[50%]")}>
+              <GlassCard key={dish.id} className={cn("flex flex-col hover:border-gold/30 hover:shadow-[0_0_30px_rgba(212,175,55,0.05)] transition-all duration-300 relative overflow-hidden group bg-surface p-0", !dish.is_available && "opacity-50 grayscale-[50%]")}>
                 {/* Image Header */}
-                <div className="h-36 w-full bg-black/40 relative border-b border-white/5 shrink-0">
+                <div className="h-36 w-full bg-surface/40 relative border-b border-surface-border shrink-0">
                   {dish.image_url ? (
                     <img src={dish.image_url} alt={dish.name} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-3xl opacity-30">🍽️</div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-black/20 to-transparent pointer-events-none" />
-                  <span className="absolute top-3 left-3 text-[9px] text-gold font-heading tracking-widest uppercase px-2 py-1 rounded bg-black/60 border border-gold/20 backdrop-blur-md">
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-surface/20 to-transparent pointer-events-none" />
+                  <span className="absolute top-3 left-3 text-[9px] text-gold font-heading tracking-widest uppercase px-2 py-1 rounded bg-surface/60 border border-gold/20 backdrop-blur-md">
                     {dish.category}
                   </span>
                 </div>
@@ -326,7 +326,7 @@ function AdminDashboardContent() {
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-1.5 text-[10px] pt-4 border-t border-white/5 font-mono">
+                  <div className="flex flex-col gap-1.5 text-[10px] pt-4 border-t border-surface-border font-mono">
                     <div className="flex items-center justify-between">
                       <span className="text-foreground/40 uppercase tracking-widest">3D Orbit (GLB)</span>
                       {dish.model_url ? <span className="text-teal-400">Attached</span> : <span className="text-red-400/50">Missing</span>}
@@ -338,14 +338,14 @@ function AdminDashboardContent() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center justify-between pt-4 mt-2 border-t border-white/5">
+                  <div className="flex items-center justify-between pt-4 mt-2 border-t border-surface-border">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-foreground/40 font-heading uppercase tracking-widest">Active</span>
                       <button
                         onClick={() => handleToggleAvailability(dish)}
                         className={cn(
                           "w-9 h-5 rounded-full p-0.5 transition-colors cursor-pointer",
-                          dish.is_available ? "bg-gold" : "bg-white/10"
+                          dish.is_available ? "bg-gold" : "bg-surface-elevated"
                         )}
                       >
                         <div className={cn(
@@ -386,7 +386,7 @@ function AdminDashboardContent() {
         className="max-w-2xl bg-[#050505]/95 backdrop-blur-3xl border-gold/20 shadow-[0_0_50px_rgba(212,175,55,0.05)]"
       >
         <form onSubmit={handleSubmitDish} className="space-y-5">
-          <div className="bg-[#0a0a0a] border border-white/5 p-4 rounded-xl space-y-4">
+          <div className="bg-surface border border-surface-border p-4 rounded-xl space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
                 label="Dish Name (English) *"
@@ -439,7 +439,7 @@ function AdminDashboardContent() {
                   value={dishForm.description}
                   onChange={(e) => setDishForm({ ...dishForm, description: e.target.value })}
                   placeholder="Describe the dish ingredients..."
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-white/[0.05] transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
+                  className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-surface-elevated transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
                 />
               </div>
               <div className="space-y-1.5">
@@ -451,7 +451,7 @@ function AdminDashboardContent() {
                   onChange={(e) => setDishForm({ ...dishForm, description_ar: e.target.value })}
                   placeholder="وصف الطبق..."
                   dir="rtl"
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-white/[0.05] transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
+                  className="w-full bg-surface-elevated border border-surface-border rounded-xl px-4 py-3 text-xs text-foreground focus:outline-none focus:border-gold/40 focus:bg-surface-elevated transition-all placeholder:text-foreground/25 h-24 resize-none font-sans"
                 />
               </div>
             </div>
@@ -495,7 +495,7 @@ function AdminDashboardContent() {
             />
           </div>
 
-          <div className="bg-[#0a0a0a] border border-white/5 p-4 rounded-xl space-y-4">
+          <div className="bg-surface border border-surface-border p-4 rounded-xl space-y-4">
             <h4 className="text-[10px] font-heading tracking-widest text-gold uppercase flex items-center gap-2">
               <Sparkles className="w-3 h-3" />
               3D &amp; AR Files (Optional)
@@ -522,7 +522,7 @@ function AdminDashboardContent() {
             />
           </div>
 
-          <div className="flex items-center justify-between bg-[#0a0a0a] border border-white/5 p-4 rounded-xl">
+          <div className="flex items-center justify-between bg-surface border border-surface-border p-4 rounded-xl">
             <div className="flex flex-col">
               <span className="text-sm text-foreground/90 font-medium">Available for Order</span>
               <span className="text-[10px] text-foreground/40 mt-0.5">Toggle if the item is currently out of stock</span>
@@ -532,7 +532,7 @@ function AdminDashboardContent() {
               onClick={() => setDishForm({ ...dishForm, is_available: !dishForm.is_available })}
               className={cn(
                 "w-12 h-6 rounded-full p-0.5 transition-colors cursor-pointer",
-                dishForm.is_available ? "bg-gold" : "bg-white/10"
+                dishForm.is_available ? "bg-gold" : "bg-surface-elevated"
               )}
             >
               <div className={cn(
@@ -547,7 +547,7 @@ function AdminDashboardContent() {
               type="button"
               variant="outline"
               onClick={() => setIsDishModalOpen(false)}
-              className="border-white/10 hover:bg-white/5"
+              className="border-surface-border hover:bg-surface-elevated"
             >
               Cancel
             </Button>
