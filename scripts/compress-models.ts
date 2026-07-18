@@ -24,7 +24,7 @@ async function main() {
       'draco3d.encoder': encoderModule,
     });
 
-  const files = fs.readdirSync(MODELS_DIR).filter(f => f.endsWith('.glb'));
+  const files = ['curry rice 3d model.glb'];
 
   for (const file of files) {
     const filePath = path.join(MODELS_DIR, file);

@@ -14,8 +14,8 @@ if (fs.existsSync(envPath)) {
     if (!trimmed || trimmed.startsWith('#')) continue;
     const [key, ...valParts] = trimmed.split('=');
     const value = valParts.join('=');
-    if (key === 'SUPABASE_URL') supabaseUrl = value.trim();
-    if (key === 'SUPABASE_ANON_KEY') supabaseAnonKey = value.trim();
+    if (key === 'NEXT_PUBLIC_SUPABASE_URL') supabaseUrl = value.trim();
+    if (key === 'NEXT_PUBLIC_SUPABASE_ANON_KEY') supabaseAnonKey = value.trim();
   }
 }
 
@@ -103,6 +103,17 @@ const dishesToSeed = [
     model_url: '/models/latte_art.glb',
     poster_url: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600',
     ios_src: '/api/models/latte_art.usdz',
+    is_available: true
+  },
+  {
+    name: 'Curry Rice',
+    description: 'Delicious home-style karhi chawal served hot.',
+    price: 12.99,
+    category: 'Main',
+    image_url: '/images/curry_rice.png',
+    model_url: '/models/curry rice 3d model.glb',
+    poster_url: '/images/curry_rice.png',
+    ios_src: '/models/curry rice 3d model.usdz',
     is_available: true
   }
 ];
