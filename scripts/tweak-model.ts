@@ -1,5 +1,6 @@
 import { NodeIO } from '@gltf-transform/core';
 import { bounds } from '@gltf-transform/functions';
+import { EXTMeshoptCompression, EXTTextureWebP } from '@gltf-transform/extensions';
 import draco3d from 'draco3dgltf';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -10,6 +11,7 @@ const MODELS_DIR = path.resolve(__dirname, '../public/models');
 
 async function main() {
   const io = new NodeIO()
+    .registerExtensions([EXTMeshoptCompression, EXTTextureWebP])
     .registerDependencies({
       'draco3d.decoder': await draco3d.createDecoderModule(),
       'draco3d.encoder': await draco3d.createEncoderModule(),
