@@ -44,8 +44,7 @@ async function main() {
   // 3. Fix Scale (Manual scaling factor since we know it's about 1 meter)
   // We will reduce it to 22cm by scaling by 0.22.
   console.log('Scaling down to 22cm...');
-  const scene = document.getRoot().getDefaultScene() || document.getRoot().listScenes()[0];
-  scene.listNodes().forEach(node => {
+  document.getRoot().listNodes().forEach(node => {
     if (!node.getParent()) {
       node.setScale([0.22, 0.22, 0.22]);
     }
