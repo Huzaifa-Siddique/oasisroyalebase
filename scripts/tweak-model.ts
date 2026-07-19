@@ -37,10 +37,10 @@ async function main() {
     bbox.max[1] - bbox.min[1],
     bbox.max[2] - bbox.min[2]
   ];
-  
+
   const maxDim = Math.max(...size);
   console.log(`Current max dimension: ${maxDim.toFixed(4)} meters`);
-  
+
   const targetSize = 0.22; // 22cm
   const scaleFactor = targetSize / maxDim;
   console.log(`Scaling by factor: ${scaleFactor.toFixed(4)} to reach 22cm...`);
@@ -49,8 +49,8 @@ async function main() {
     if (!node.getParent()) { // Scale root nodes
       const currentScale = node.getScale();
       node.setScale([
-        currentScale[0] * scaleFactor, 
-        currentScale[1] * scaleFactor, 
+        currentScale[0] * scaleFactor,
+        currentScale[1] * scaleFactor,
         currentScale[2] * scaleFactor
       ]);
     }
