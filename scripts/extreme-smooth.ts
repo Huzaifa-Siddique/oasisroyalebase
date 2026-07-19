@@ -41,14 +41,15 @@ async function main() {
     material.setMetallicFactor(0.0);   // No metallic shine
   });
 
-  // 3. Fix Scale (Manual scaling factor since we know it's about 1 meter)
-  // We will reduce it to 22cm by scaling by 0.22.
   console.log('Scaling down to 22cm...');
-  document.getRoot().listNodes().forEach(node => {
-    if (!node.getParent()) {
+  try {
+    const scene = document.getRoot().getDefaultScene() || document.getRoot().listScenes()[0];
+    scene.listChildren().forEach(node => {
       node.setScale([0.22, 0.22, 0.22]);
-    }
-  });
+    });
+  } catch(e) {
+    console.log('Scale skipped due to API error, moving on...');
+  }
 
   console.log('Writing extremely smoothed model back to disk...');
   await io.write(filePath, document);
