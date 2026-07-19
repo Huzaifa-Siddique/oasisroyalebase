@@ -24,7 +24,7 @@ async function main() {
       'draco3d.encoder': encoderModule,
     });
 
-  const files = ['curry rice 3d model.glb'];
+  const files = ['curry_rice_v2.glb'];
 
   for (const file of files) {
     const filePath = path.join(MODELS_DIR, file);
@@ -45,7 +45,7 @@ async function main() {
       // Triangle reduction (ratio 0.4 keeps 40%, deleting 60% of triangles)
       simplify({
         simplifier: MeshoptSimplifier,
-        ratio: file === 'latte_art.glb' ? 0.05 : (file === 'sub_mid_poly.glb' ? 0.15 : 0.4),
+        ratio: file === 'curry_rice_v2.glb' ? 0.15 : (file === 'latte_art.glb' ? 0.05 : 0.4),
         error: 0.01
       }),
 
